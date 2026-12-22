@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apex-hl-oracle"
+version = "1.2.0"
+description = "Zero-dependency 4-market Hyperliquid microstructure blueprint & fail-closed Live-Brain oracle SDK (MIT / AS-IS / dry-run default)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "APEX Microstructure Oracle Contributors"}]
+keywords = ["hyperliquid", "microstructure", "market-neutral", "mcp", "edinet", "arbitrage", "x402", "quant"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.optional-dependencies]
+eth = ["eth-account>=0.10.0"]
+
+[project.urls]
+Homepage = "https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint"
+Documentation = "https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt"
+Repository = "https://github.com/apex-micro-oracle/hl-l4-microstructure-oracle"
+
+[project.scripts]
+apex-hl-oracle = "apex_hl_oracle.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

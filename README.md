@@ -1,0 +1,176 @@
+# APEX Hyperliquid 4-Market Microstructure, Arbitrage & Trading Bot Oracle
+
+> Zero-auth, read-only remote MCP server & `/llms.txt` market microstructure weather oracle for Hyperliquid.
+
+- **Registry ID**: `io.github.apex-micro-oracle/apex-hl-microstructure-oracle`
+- **Version**: `1.2.0`
+- **Remote MCP Endpoint (`streamable-http`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp`
+- **Discovery Manifest**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/.well-known/mcp.json`
+- **Agent Index (`llms.txt` / `llms-full.txt`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt`
+- **Open-Recipe Spec (HTML / JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe`
+- **Open-Blueprint 4-Market Spec (HTML / JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint` | `OPEN_BLUEPRINT_4MARKET.md`
+- **Zero-Dependency `pip` SDK**: `pip install apex-hl-oracle` (v`1.2.0`, MIT / AS-IS / dry-run default)
+- **Coding-AI Kits**: `SKILL.md` | `.cursorrules` | `integrations/apex_oracle_agentkit_eliza.ts` | `integrations/apex_oracle_client.py`
+- **Repository**: `https://github.com/apex-micro-oracle/hl-l4-microstructure-oracle`
+
+## Overview
+
+This public stub repository publishes the Official MCP Registry metadata and integration guide for the **APEX Hyperliquid L4 Microstructure & Bot Crowding Oracle**.
+
+The oracle serves **strictly neutral, read-only, aggregated on-chain market microstructure statistics** with zero authentication required for standard endpoints:
+
+- **HL Bot Crowding Index (0–100)** and crowding regime classification
+- **Minute-Level Live 1m/5m Toxic Sniper Burst Radar (`live_toxic_burst_radar`)** updated every minute (`CALM` / `MODERATE` / `ELEVATED` / `EXTREME` descriptive hazard levels)
+- **35-coin Toxic Flow Weather**, herd bursts, live 1m/5m sniper burst totals, average 30s taker markouts, and flash-wick reversion rates
+- **Out-of-Sample Proof-of-Edge Benchmarks (`proof_of_edge_benchmarks`)**: walk-forward 30s-embargoed statistics showing `93.8%` calm passive quote uptime preserved vs `6.2%` sniper hazard window with `1.62x` elevated severe adverse-selection incidence
+- **Aggregated L4 Strategy Fingerprints** and embargoed out-of-sample walk-forward markout benchmarks (zero raw wallet addresses)
+- **Tokyo Cross-Market & Latency Weather (`tokyo_cross_market_weather`)**: proprietary aggregated macro indices only (zero raw domestic prices/orderbooks) — JPY Retail Isolation Index (0–100), round-JPY DNA share (`6.78%` multi-venue / `10.98%` spot baseline), JST batch/rollover clock anomaly, Subtraction X-Ray OOS proof-of-edge (`73.25%` isolated win rate / `76.04%` wick / `+2.01 bps` vs `-0.93 bps` sniper-backed fade, `+1.40 bps` edge), and Tokyo domestic TCP (`1.74–1.95ms` / `3.5ms` pure-JPY cross) vs HL L1 ACK RTT (`730ms` p50 / `940ms` p90)
+- **Empirical Tokyo-to-Hyperliquid L1 Consensus RTT Benchmarks (620–990ms)** for realistic execution latency modeling
+
+## Quick Connect
+
+### MCP Client Configuration (Claude Code, Claude Desktop, Cursor, VS Code, Antigravity)
+
+Add the following `streamable-http` remote server entry to your client's MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "apex-hl-microstructure-oracle": {
+      "type": "streamable-http",
+      "url": "https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp"
+    }
+  }
+}
+```
+
+Clients that support remote URL configuration directly can point to:
+
+`https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp`
+
+### `curl` JSON-RPC 2.0 Examples
+
+List available read-only tools:
+
+```bash
+curl -sS -X POST 'https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp' \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Call `get_hl_bot_crowding_index`:
+
+```bash
+curl -sS -X POST 'https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp' \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_hl_bot_crowding_index","arguments":{"include_history":false}}}'
+```
+
+## Available Read-Only MCP Tools
+
+### `get_hl_bot_crowding_index`
+Return the global Hyperliquid L4 Bot Crowding Index (0-100), crowding regime, clock-boundary burst ratios, minute-level live 1m/5m toxic sniper burst radar hazard, OOS proof-of-edge benchmarks, and optional recent 60-minute history. Pure descriptive statistics; zero investment advice or trading signals.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `include_history` (`boolean`) (default: `true`): Include up to 60 recent crowding history points.
+
+### `get_coin_toxic_flow_weather`
+Return Hyperliquid per-coin bot crowding, herd bursts, average 30s taker markout, toxic-flow intensity, live 1m/5m sniper burst hazard radar, and flash-wick reversion summary. Pure objective statistics.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `coin` (`string`) (default: `""`): Optional symbol filter (e.g. BTC, SOL, WLD, xyz:XYZ100).
+  - `limit` (`integer`) (default: `12`): Maximum number of coins to return (1-25).
+
+### `get_strategy_fingerprints_and_oos`
+Return aggregated L4 wallet archetype counts, 5 strategy crowding fingerprints, embargoed out-of-sample walk-forward markout benchmarks, and proof-of-edge uptime/adverse-selection statistics (zero wallet addresses).
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - *(no parameters)*
+
+### `get_l1_execution_latency_and_fee_tier_guide`
+Return empirical Tokyo-to-Hyperliquid L1 consensus order ACK RTT benchmarks (620-990ms), OOS proof-of-edge benchmarks, and official protocol fee-tier/discount metadata.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - *(no parameters)*
+
+### `get_tokyo_cross_market_and_latency_weather`
+Return proprietary, aggregated Tokyo Cross-Market & Latency Weather macro indices: JPY Retail Isolation Index (0-100), cross-market regime, round-JPY retail DNA share, JST scheduled batch & rollover clock distortion z-score, OOS subtraction proof-of-edge benchmarks, and optional Tokyo domestic vs Hyperliquid L1 latency pulse. Zero raw exchange prices or orderbooks; zero investment advice.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `include_latency_pulse` (`boolean`) (default: `true`): Include empirical Tokyo domestic TCP vs HL L1 ACK latency pulse.
+
+### `get_polygon_prediction_and_weekend_fx_weather`
+Return read-only public Polygon prediction-market high-conviction macro repricing pulse (fed_rates, tariffs_trade, crypto_regulation, geopolitical), 15-45s empirical lead-time benchmark ahead of crypto perp books, and weekend non-USD on-chain FX (JPYC/EURC/BRZ vs USDC) dislocation radar. Pure descriptive statistics; investment_advice: false.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `include_category_repricing_pulse` (`boolean`) (default: `true`): Include per-category macro repricing pulse (fed_rates, tariffs_trade, crypto_regulation, geopolitical).
+
+### `get_edinet_activist_and_buyback_weather`
+Return read-only Financial Services Agency (FSA) Japan EDINET public disclosure open-data (PDL 1.0) statistical weather: activist 5% large shareholding filings, important-proposal flags, open-market share buybacks (with ToSTNeT-3 off-auction blocks separated out), TOB/MBO tender counts, sector governance heat, and 1/20th LLM parsing TCO economics. Zero J-Quants price redistribution; investment_advice: false.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `include_sector_heat` (`boolean`) (default: `true`): Include top-5 sector governance heat intensity scores.
+
+### `diagnose_adverse_fill_and_latency_window`
+Wallet-free free-trial loss-trade and adverse-fill window autopsy. Given a traded coin and timestamp (ISO-8601 UTC/JST or Unix seconds/ms), diagnoses L4 toxic sniper tornado bursts, clock-boundary bot stampedes (:00, :59, JST rollover/batch), empirical 620-990ms (730ms p50) Tokyo-to-HL L1 consensus ACK latency wall (~40% thin-spread leg-miss rate), and Tokyo isolated retail distortion. Returns root-cause explanation, a 1-line pre-trade bot prescription (93.8% calm uptime preserved, 1.62x severe adverse-selection reduction), Pachinko-vs-Structural expectancy benchmarks (PF 1.66-2.11), and 0-registration live demo / All-Access VIP guide. investment_advice: false.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `coin` (`string`) (default: `"BTC"`): Traded symbol to diagnose (e.g. BTC, ETH, SOL, HYPE, xyz:XYZ100). Zero wallet address required.
+  - `timestamp` (`string`) (default: `""`): Trade/loss timestamp in ISO-8601 UTC/JST (e.g. 2026-12-22T08:00:02Z or 2026-12-22T17:00:02+09:00) or Unix epoch seconds/ms string. Leave empty to diagnose the latest observation window.
+  - `execution_mode` (`string`) (default: `"tokyo_to_hl_arb"`): Optional execution pattern hint (e.g. hl_alo_first, tokyo_to_hl_arb, hl_perp_maker, hl_taker).
+  - `observed_loss_bps` (`number`) (default: `0.0`): Optional observed adverse slippage or leg-miss loss in bps.
+
+## Free Public JSON & Discovery Endpoints
+
+| Endpoint | Description |
+| :--- | :--- |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/` | GEO-optimized HTML5 benchmark landing page with Schema.org JSON-LD (`Dataset` & `WebAPI`) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | Open-Recipe HTML disclosing classification & toxic-flow formulas |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe` | Machine-readable Open-Recipe JSON (formulas, OOS benchmarks, VIP auth examples) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | Concise Markdown discovery index for autonomous AI agents |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 8 MCP tools, Pachinko-vs-Structural matrix & 4-way engineer comparison |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/.well-known/mcp.json` | Standard MCP discovery manifest and tool metadata |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/weather` | Live global crowding index + 15m-delayed 8-coin & top-3 burst summary (when monetized) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/history` | Recent 60-minute HL Bot Crowding Index ring buffer |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/demand-pulse` | Anonymous aggregate query demand counts |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/health` | Edge service health and schema readiness |
+
+## Pro Realtime 35-Coin Access: `0 USDC` Referral VIP Pass OR `x402` Base Mainnet USDC
+
+For high-frequency agent pipelines that need the full **0s realtime 35-coin snapshot**, minute-level 1m/5m burst radar, 60-minute history, and anonymous AI query demand pulse:
+
+- **Endpoint**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/tokyo-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/polygon-macro-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/edinet-weather`
+- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all 4 cross-market realtime feeds (Hyperliquid L4 35-coin + Tokyo Spot/FX + Polygon Macro & Weekend FX + Japan FSA EDINET = 8 MCP tools & 4 Pro endpoints) forever.
+- **Option B — `x402` Pay-Per-Call**: `0.005 USDC` (`5000` atomic units) per request
+- **Network**: Base Mainnet (`eip155:8453`)
+- **Asset (USDC)**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
+- **Recipient (`payTo`)**: Pending operator configuration
+- **Protocol**: HTTP `402 Payment Required` (`x402` v1 & v2) with EIP-3009 `X-PAYMENT` / `PAYMENT-SIGNATURE` header, replay protection, and Coinbase **`x402 Bazaar` (`Agentic.Market`)** auto-discovery extension (`extensions.bazaar` & `accepts[0].outputSchema.input.discoverable: true`).
+
+## Coding-AI Rules & 1-Line Bot Integrations
+
+- **Claude Code / Cursor / Windsurf / Antigravity**: Drop-in `SKILL.md` and `.cursorrules` encode empirical Hyperliquid execution-latency & toxic-flow hazard guards.
+- **Coinbase AgentKit & ElizaOS (TypeScript)**: Zero-dependency `integrations/apex_oracle_agentkit_eliza.ts` exporting `createApexOracleAgentKitActionProvider`, `apexHyperliquidOracleElizaPlugin`, `buildApexVipHeaders`, and `fetchApexMicrostructureWeather`.
+- **Python Quant Bots**: Stdlib-first `integrations/apex_oracle_client.py` (and `pip install apex-hl-oracle`) providing `ApexOracleClient`, pure-Python EIP-191 VIP signing, and 1-line `get_hl_pre_trade_weather(coin='BTC', vip_signing_key=...)` with automatic `0 USDC` VIP Pass signing.
+
+## Protocol Fee Optimization
+
+- Optional official Hyperliquid referral code: `APEXORACLE`
+- Official join link: https://app.hyperliquid.xyz/join/APEXORACLE
+- Provides eligible new accounts with a **4% protocol trading fee discount** on the first $25M in volume.
+- Disclosure: Optional official Hyperliquid referral link/code: grants new accounts a 4% protocol trading fee discount on first $25M volume while supporting free neutral oracle operations. Not investment advice.
+
+## Legal & Non-Advisory Notice
+
+- `investment_advice: false` | `trading_signal: false` | `personalized_recommendation: false`
+- All telemetry is strictly descriptive, aggregated public on-chain microstructure statistics.
+- Zero raw trader wallet addresses, zero personally identifiable information, and zero buy/sell recommendations are exposed.
+- This service does not constitute financial, investment, tax, or legal advice.

@@ -1,0 +1,14 @@
+metric_id,category,value,unit,notes
+hl_l1_rtt_min,latency,619,ms,Hyperliquid L1 consensus send-to-ack lower bound
+hl_l1_rtt_p50,latency,730,ms,Hyperliquid L1 consensus send-to-ack median
+hl_l1_rtt_p90,latency,940,ms,Hyperliquid L1 consensus send-to-ack p90
+hl_l1_rtt_max,latency,993,ms,Hyperliquid L1 consensus send-to-ack upper bound
+cloudfront_tcp_rtt,latency,0.5,ms,Tokyo domestic CloudFront TCP baseline
+tokyo_maker_rtt_min,latency,1.7,ms,Tokyo domestic exchange Maker RTT lower bound
+tokyo_maker_rtt_max,latency,3.5,ms,Tokyo domestic exchange Maker RTT upper bound
+initial_autopsy_cycles,autopsy,43,cycles,Initial empirical live cycle sample (4W-39L)
+thin_spread_one_leg_miss_rate,autopsy,40.0,pct,Single-leg miss rate under 730ms RTT wall
+l4_sniper_cloak_calm_uptime,microstructure,93.8,pct,Passive quote uptime during calm regimes
+severe_adverse_markout_reduction,microstructure,1.62,x,Reduction factor in severe adverse markouts
+pure_trading_gate_pf_low,expectancy,1.66,pf,Post-cull live pure-trading gate PF lower bound
+pure_trading_gate_pf_high,expectancy,2.11,pf,Post-cull live pure-trading gate PF upper bound

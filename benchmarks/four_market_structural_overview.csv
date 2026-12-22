@@ -1,0 +1,5 @@
+market_pillar,primary_strategy,structural_edge,hard_cutoff_or_guard,oracle_tool
+Hyperliquid L4 & HIP-3,S1 Mode 2 Dispersion & L4 Predator Fade,Passive Alo after :00/:15/:59 exhaustion; cloak >= 2.0x sniper burst,Mode 1 isolated; fail-closed on EXTREME hazard,get_hl_pre_trade_weather
+HyperEVM x HyperCore,Sigma Read-Precompile Atomic Arb,2.0s AMM vs 80ms CLOB via Read-Precompile 0x0806/0x0807/0x0808,On-chain atomic auto-revert; CoreWriter Spot 2.0x fee-tier,get_hl_pre_trade_weather
+Tokyo Pure-JPY Cross,Lambda Negative-Fee & Subtraction X-Ray,-2 to -6 bps Maker rebate; 0.00% FX exposure; OOS 73.25%-76.04% reversion,Mandatory 05:45 JST pre-rollover flatten before 06:00 JST swap,get_tokyo_cross_market_weather
+Japan FSA EDINET PDL 1.0,Activist/Open-Market Buyback Filter,Open-market buyback vs ToSTNeT-3 trap separation (PDL 1.0 open data),TSE T+2 15:15 JST mandatory flat -> zero physical postal mail,get_edinet_activist_buyback_weather

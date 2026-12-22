@@ -1,0 +1,11 @@
+record_type,identifier,primary_metric,regime_or_hook,burst_ratio_1m,note_or_posture
+coin_weather,BTC,64.2,ELEVATED,1.85,PASSIVE_ALO_WIDE
+coin_weather,ETH,61.5,NORMAL,1.42,PASSIVE_ALO
+coin_weather,SOL,68.9,ELEVATED,2.18,CLOAK_ON_BURST
+coin_weather,HYPE,59.0,NORMAL,1.31,PASSIVE_ALO
+coin_weather,XRP,54.4,NORMAL,1.19,PASSIVE_ALO
+strategy_fingerprint,cross_exchange_hedger,LOW,tokyo_or_hl_passive,0.0,Market-neutral cross-venue delta hedger
+strategy_fingerprint,hip3_equity_carry,LOW,s1_mode2_alo,0.0,HIP-3 synthetic equity dispersion & carry
+strategy_fingerprint,clock_boundary_bot,ELEVATED,post_exhaustion_fade,0.0,Clock-boundary :00/:15/:59 stampede cluster
+strategy_fingerprint,herd_copy_follower,MODERATE,wait_cooldown,0.0,Correlated herd copy-trading flow
+strategy_fingerprint,toxic_alpha_sniper,EXTREME,invisibility_cloak,0.0,Latency-advantaged taker burst sniper
