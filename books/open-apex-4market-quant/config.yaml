@@ -1,5 +1,5 @@
 title: "Open-APEX 4市場・構造的AIクオンツ設計図"
-summary: "対人ゼロ・非ギャンブルの上流エンジニア向け。43戦の実戦敗戦解剖（730ms RTTの壁）、4市場6主力戦略、6大安全弁、依存ゼロの pip SDK と 0 USDC VIP MCP オラクル連携を全公開。"
+summary: "対人ゼロ・非ギャンブルの上流エンジニア向け。43戦敗戦解剖（730ms RTTの壁）、4市場6主力戦略、6大安全弁、依存ゼロ apex-hl-oracle SDK と 0 USDC VIP MCP 連携を全公開。"
 topics: ["ai", "python", "mcp", "quant", "trading"]
 published: true
 price: 0

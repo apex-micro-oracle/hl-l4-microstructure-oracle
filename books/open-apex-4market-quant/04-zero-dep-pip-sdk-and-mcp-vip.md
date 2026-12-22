@@ -32,4 +32,5 @@ apex-hl-oracle demo-dry-run
 - `license: MIT` / `warranty: AS-IS` / `dry_run_default: true`
 - `investment_advice: false` / `trading_signal: false` / `personalized_recommendation: false` / `profit_guarantee: false`
 - Open-Blueprint: https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint
+- PyPI 公式パッケージ (`pip install apex-hl-oracle`): https://pypi.org/project/apex-hl-oracle/
 - Hyperliquid 公式紹介リンク（任意・最初の $25M 出来高で手数料4%割引 / 0 USDC All-Access VIP Pass）: https://app.hyperliquid.xyz/join/APEXORACLE（コード `APEXORACLE`）
