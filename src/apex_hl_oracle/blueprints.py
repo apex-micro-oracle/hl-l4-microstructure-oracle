@@ -13,7 +13,7 @@ Strictly descriptive market-structure software provided AS-IS under MIT License
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 from apex_hl_oracle._crypto import hyperevm_precompile_address
 from apex_hl_oracle.client import ApexOracleClient, LiveBrainGateVerdict
@@ -186,6 +186,398 @@ class S1DispersionBlueprintBot(_BaseBlueprintBot):
             order_mode="ALO_POST_ONLY",
             metrics=metrics,
             reasons=("S1_MODE2_DISPERSION_OK",),
+            gate=gate,
+            safety_dict=safety.to_dict(),
+        )
+
+
+def compute_s1_gaia_smart_tilt_weights(
+    earth_composite_z: float,
+    sniper_net_flow_bias: float,
+    *,
+    oos_sign_consistent: bool = True,
+    corr_sign: int = 1,
+    min_earth_z: float = 2.0,
+    min_sniper_bias: float = 0.12,
+    max_favored_weight: float = 0.65,
+) -> Dict[str, Any]:
+    """Compute crash-insured S1-Gaia seesaw weights (50:50 default -> up to 65:35 smart tilt)."""
+    cap = max(0.50, min(0.65, float(max_favored_weight)))
+    ez = float(earth_composite_z)
+    bias = float(sniper_net_flow_bias)
+    cs = -1 if int(corr_sign) < 0 else 1
+    expected_val = ez * cs
+    expected_dir = 1 if expected_val > 0.0 else (-1 if expected_val < 0.0 else 0)
+    min_z = abs(float(min_earth_z))
+    min_bias = abs(float(min_sniper_bias))
+
+    if not oos_sign_consistent:
+        reason = "OOS_SIGN_NOT_PROVEN"
+        aligned = False
+    elif abs(ez) < min_z or expected_dir == 0:
+        reason = "GAIA_Z_BELOW_THRESHOLD"
+        aligned = False
+    elif (bias * expected_dir) < min_bias:
+        reason = "SNIPER_FLOW_NOT_ALIGNED"
+        aligned = False
+    else:
+        reason = "SMART_TILT_ALIGNED"
+        aligned = True
+
+    if aligned:
+        if expected_dir > 0:
+            long_w, short_w = round(cap, 4), round(1.0 - cap, 4)
+            direction = "LONG_TILT"
+        else:
+            long_w, short_w = round(1.0 - cap, 4), round(cap, 4)
+            direction = "SHORT_TILT"
+    else:
+        long_w, short_w = 0.5, 0.5
+        direction = "BALANCED_50_50"
+
+    hedge_ratio = round(min(long_w, short_w) / max(long_w, short_w), 4)
+    return {
+        "tilted": aligned,
+        "long_weight": long_w,
+        "short_weight": short_w,
+        "tilt_direction": direction,
+        "crash_insurance_hedge_ratio": hedge_ratio,
+        "earth_composite_z": round(ez, 4),
+        "sniper_net_flow_bias": round(bias, 4),
+        "oos_sign_consistent": bool(oos_sign_consistent),
+        "corr_sign": cs,
+        "max_favored_weight_applied": round(cap, 4),
+        "reason": reason,
+    }
+
+
+def evaluate_usgs_seismic_shield_and_fade(
+    gaia_weather: Mapping[str, Any],
+    *,
+    symbol: str = "xyz:TSM",
+    dislocation_bps: float = 0.0,
+    sniper_hazard: str = "CALM",
+    direct_hit_min_hazard: float = 55.0,
+    min_panic_drop_bps: float = 35.0,
+) -> Dict[str, Any]:
+    """Evaluate USGS 10-site industrial geofence direct-hit <0.1s brake vs distant M6+ panic fade."""
+    gw = (
+        gaia_weather.get("gaia_earth_9domain_weather")
+        if isinstance(gaia_weather.get("gaia_earth_9domain_weather"), Mapping)
+        else gaia_weather
+    )
+    domains = gw.get("domains") if isinstance(gw.get("domains"), Mapping) else {}
+    d4 = domains.get("d4_usgs_seismic_geofence") if isinstance(domains.get("d4_usgs_seismic_geofence"), Mapping) else {}
+    metrics = d4.get("metrics") if isinstance(d4.get("metrics"), Mapping) else {}
+
+    fab_hazard = float(metrics.get("max_fab_seismic_hazard_score") or 0.0)
+    copper_hazard = float(metrics.get("max_copper_mine_hazard_score") or 0.0)
+    max_hazard = max(fab_hazard, copper_hazard)
+    direct_hit = bool(metrics.get("direct_geofence_hit"))
+    distant_noise = bool(metrics.get("distant_headline_noise_quake"))
+    disloc = float(dislocation_bps)
+    hazard_str = str(sniper_hazard or "CALM").strip().upper()
+    sniper_calm = hazard_str == "CALM"
+
+    if direct_hit or max_hazard >= float(direct_hit_min_hazard):
+        status = "USGS_DIRECT_SEISMIC_LONG_BRAKE"
+        block_long = True
+        panic_fade_long = False
+        protect_ms = 100
+        weights: Tuple[float, float] = (0.35, 0.65)
+    elif (
+        distant_noise
+        and fab_hazard < 10.0
+        and copper_hazard < 10.0
+        and disloc <= -abs(float(min_panic_drop_bps))
+        and sniper_calm
+    ):
+        status = "DISTANT_ZERO_DAMAGE_QUAKE_PANIC_FADE"
+        block_long = False
+        panic_fade_long = True
+        protect_ms = 0
+        weights = (0.65, 0.35)
+    else:
+        status = "SEISMIC_CLEAR"
+        block_long = False
+        panic_fade_long = False
+        protect_ms = 0
+        weights = (0.5, 0.5)
+
+    return {
+        "status": status,
+        "symbol": str(symbol),
+        "block_long": block_long,
+        "panic_fade_long": panic_fade_long,
+        "protect_open_long_within_ms": protect_ms,
+        "seesaw_weights": weights,
+        "fab_seismic_hazard_score": round(fab_hazard, 4),
+        "copper_mine_hazard_score": round(copper_hazard, 4),
+        "max_geofence_hazard_score": round(max_hazard, 4),
+        "direct_geofence_hit": direct_hit,
+        "distant_headline_noise_quake": distant_noise,
+        "dislocation_bps": round(disloc, 2),
+        "sniper_hazard": hazard_str,
+    }
+
+
+class S1GaiaSmartSeesawBlueprintBot(S1DispersionBlueprintBot):
+    """S1-Gaia Mode 2: 65:35 Smart-Tilt Seesaw, USGS 0.1s Seismic Shield & Off-Hours Time-Machine."""
+
+    usgs_industrial_geofences_count = 10
+    offhours_timemachine_domains: Tuple[str, ...] = (
+        "d1_noaa_gfs_energy",
+        "d5_steam_gaming_ccu",
+        "d8_polygon_prediction_fx",
+    )
+
+    def _fetch_live_gaia_context(
+        self,
+        *,
+        symbol: str,
+        domain_id: str,
+    ) -> Tuple[LiveBrainGateVerdict, Optional[Dict[str, Any]], Optional[str]]:
+        gate = self.live_brain.evaluate_live_brain_gate(self.strategy_id, coin=symbol, market=self.market)
+        try:
+            gaia_weather = self.live_brain.get_gaia_earth_weather(domain_id=domain_id, coin=symbol)
+            if not isinstance(gaia_weather, dict):
+                return gate, None, "VETO_GAIA_WEATHER_UNREACHABLE"
+            return gate, gaia_weather, None
+        except Exception:
+            return gate, None, "VETO_GAIA_WEATHER_UNREACHABLE"
+
+    @staticmethod
+    def _extract_domain_and_sniper(
+        gaia_weather: Mapping[str, Any],
+        domain_id: str,
+    ) -> Tuple[float, float]:
+        gw = (
+            gaia_weather.get("gaia_earth_9domain_weather")
+            if isinstance(gaia_weather.get("gaia_earth_9domain_weather"), Mapping)
+            else {}
+        )
+        domains = gw.get("domains") if isinstance(gw.get("domains"), Mapping) else {}
+        dom = domains.get(domain_id) if isinstance(domains.get(domain_id), Mapping) else {}
+        try:
+            earth_z = float(dom.get("composite_z") or 0.0)
+        except (TypeError, ValueError):
+            earth_z = 0.0
+        pulse = gw.get("sector_sniper_pulse") if isinstance(gw.get("sector_sniper_pulse"), Mapping) else {}
+        by_sec = pulse.get("by_sector") if isinstance(pulse.get("by_sector"), Mapping) else {}
+        sec = by_sec.get(domain_id) if isinstance(by_sec.get(domain_id), Mapping) else {}
+        try:
+            sniper_bias = float(sec.get("sniper_net_flow_bias") or 0.0)
+        except (TypeError, ValueError):
+            sniper_bias = 0.0
+        return earth_z, sniper_bias
+
+    def evaluate_gaia_smart_seesaw(
+        self,
+        *,
+        symbol: str = "xyz:NVDA",
+        hedge_symbol: str = "xyz:XYZ100",
+        domain_id: str = "d2_ai_model_viral",
+        dispersion_z: float = 1.85,
+        oos_sign_consistent: bool = True,
+        corr_sign: int = 1,
+        dislocation_bps: float = 0.0,
+        mode: int = 2,
+        safety_state: Optional[CycleStateSnapshot] = None,
+    ) -> BlueprintOrderIntent:
+        """Evaluate S1-Gaia Mode 2 smart-tilt seesaw (50:50 -> 65:35) and USGS 0.1s seismic shield."""
+        gate, gaia_weather, gaia_err = self._fetch_live_gaia_context(symbol=symbol, domain_id=domain_id)
+        state = safety_state or CycleStateSnapshot(order_mode="ALO_POST_ONLY")
+        safety = self.safety_policy.evaluate(state)
+        base_metrics: Dict[str, Any] = {
+            "symbol": symbol,
+            "hedge_symbol": hedge_symbol,
+            "domain_id": domain_id,
+            "dispersion_z": float(dispersion_z),
+            "mode": int(mode),
+            "usgs_industrial_geofences_count": self.usgs_industrial_geofences_count,
+        }
+        if mode != 2:
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=base_metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=("VETO_S1_MODE_1_DIRECTIONAL_DISABLED",),
+                action="HOLD_VETO",
+            )
+        if not gate.allow_entry or not safety.allow or gaia_err is not None or gaia_weather is None:
+            extra = (gaia_err,) if gaia_err is not None else ()
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=base_metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=extra,
+                action="HOLD_VETO",
+            )
+
+        seismic = evaluate_usgs_seismic_shield_and_fade(
+            gaia_weather,
+            symbol=symbol,
+            dislocation_bps=dislocation_bps,
+            sniper_hazard=gate.hazard_level,
+        )
+        earth_z, sniper_bias = self._extract_domain_and_sniper(gaia_weather, domain_id)
+        tilt = compute_s1_gaia_smart_tilt_weights(
+            earth_z,
+            sniper_bias,
+            oos_sign_consistent=oos_sign_consistent,
+            corr_sign=corr_sign,
+        )
+        metrics: Dict[str, Any] = {
+            **base_metrics,
+            "earth_composite_z": earth_z,
+            "sniper_net_flow_bias": sniper_bias,
+            "seismic_shield": seismic,
+            "smart_tilt": tilt,
+        }
+        if seismic["block_long"]:
+            metrics["seesaw_weights"] = list(seismic["seesaw_weights"])
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=("VETO_USGS_DIRECT_SEISMIC_LONG_BRAKE",),
+                action="HOLD_VETO",
+            )
+        if seismic["panic_fade_long"]:
+            metrics["seesaw_weights"] = list(seismic["seesaw_weights"])
+            return self._finalize(
+                symbol=symbol,
+                action="DRY_RUN_S1_GAIA_DISTANT_QUAKE_FADE_ALO" if self.dry_run else "S1_GAIA_DISTANT_QUAKE_FADE_ALO",
+                order_mode="ALO_POST_ONLY",
+                metrics=metrics,
+                reasons=("S1_GAIA_DISTANT_ZERO_DAMAGE_QUAKE_FADE",),
+                gate=gate,
+                safety_dict=safety.to_dict(),
+            )
+        if tilt["tilted"]:
+            metrics["seesaw_weights"] = [tilt["long_weight"], tilt["short_weight"]]
+            return self._finalize(
+                symbol=symbol,
+                action="DRY_RUN_S1_GAIA_65_35_TILT_ALO" if self.dry_run else "S1_GAIA_65_35_TILT_ALO",
+                order_mode="ALO_POST_ONLY",
+                metrics=metrics,
+                reasons=("S1_GAIA_SMART_TILT_65_35_ALIGNED",),
+                gate=gate,
+                safety_dict=safety.to_dict(),
+            )
+        metrics["seesaw_weights"] = [0.5, 0.5]
+        return self._finalize(
+            symbol=symbol,
+            action="DRY_RUN_POST_DISPERSION_ALO" if self.dry_run else "POST_DISPERSION_ALO",
+            order_mode="ALO_POST_ONLY",
+            metrics=metrics,
+            reasons=("S1_MODE2_BALANCED_50_50_SEESAW",),
+            gate=gate,
+            safety_dict=safety.to_dict(),
+        )
+
+    def evaluate_offhours_timemachine(
+        self,
+        *,
+        symbol: str = "xyz:NATGAS",
+        hedge_symbol: str = "xyz:CL",
+        domain_id: str = "d1_noaa_gfs_energy",
+        primary_venue_closed: bool = True,
+        hl_priced_in_ratio: float = 0.25,
+        mark_vs_oracle_pct: float = 0.20,
+        oos_sign_consistent: bool = True,
+        corr_sign: int = 1,
+        safety_state: Optional[CycleStateSnapshot] = None,
+    ) -> BlueprintOrderIntent:
+        """Evaluate Weekend/Overnight Time-Machine seesaw arbitrage while cash venues are closed."""
+        gate, gaia_weather, gaia_err = self._fetch_live_gaia_context(symbol=symbol, domain_id=domain_id)
+        state = safety_state or CycleStateSnapshot(order_mode="ALO_POST_ONLY")
+        safety = self.safety_policy.evaluate(state)
+        base_metrics: Dict[str, Any] = {
+            "symbol": symbol,
+            "hedge_symbol": hedge_symbol,
+            "domain_id": domain_id,
+            "primary_venue_closed": bool(primary_venue_closed),
+            "hl_priced_in_ratio": float(hl_priced_in_ratio),
+            "mark_vs_oracle_pct": float(mark_vs_oracle_pct),
+        }
+        if not gate.allow_entry or not safety.allow or gaia_err is not None or gaia_weather is None:
+            extra = (gaia_err,) if gaia_err is not None else ()
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=base_metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=extra,
+                action="HOLD_VETO",
+            )
+        if not primary_venue_closed:
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=base_metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=("WAIT_PRIMARY_CASH_VENUE_OPEN",),
+                action="HOLD_VETO",
+            )
+        if abs(float(mark_vs_oracle_pct)) >= 0.85:
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=base_metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=("VETO_HIP3_ORACLE_1PCT_CLAMP_PROXIMITY",),
+                action="HOLD_VETO",
+            )
+        if float(hl_priced_in_ratio) > 0.55:
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=base_metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=("WAIT_SHOCK_ALREADY_PRICED_IN",),
+                action="HOLD_VETO",
+            )
+        earth_z, sniper_bias = self._extract_domain_and_sniper(gaia_weather, domain_id)
+        tilt = compute_s1_gaia_smart_tilt_weights(
+            earth_z,
+            sniper_bias,
+            oos_sign_consistent=oos_sign_consistent,
+            corr_sign=corr_sign,
+        )
+        metrics: Dict[str, Any] = {
+            **base_metrics,
+            "earth_composite_z": earth_z,
+            "sniper_net_flow_bias": sniper_bias,
+            "smart_tilt": tilt,
+            "seesaw_weights": [tilt["long_weight"], tilt["short_weight"]],
+        }
+        if not tilt["tilted"]:
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=("WAIT_GAIA_OFFHOURS_ALIGNMENT",),
+                action="HOLD_VETO",
+            )
+        return self._finalize(
+            symbol=symbol,
+            action="DRY_RUN_TIMEMACHINE_65_35_SEESAW_ALO" if self.dry_run else "TIMEMACHINE_65_35_SEESAW_ALO",
+            order_mode="ALO_POST_ONLY",
+            metrics=metrics,
+            reasons=("S1_GAIA_OFFHOURS_TIMEMACHINE_READY",),
             gate=gate,
             safety_dict=safety.to_dict(),
         )

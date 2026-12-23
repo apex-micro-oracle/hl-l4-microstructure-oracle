@@ -30,16 +30,16 @@ apex-hl-oracle demo-dry-run
 
 ## 6 Open-Blueprint Strategies Across 4 Markets
 
-### 1. S1 Mode 2 Equity Dispersion Basket (vs Index Anchor) (`s1_equity_dispersion_basket`)
-- **Market Pillar**: Market 1: HIP-3 Synthetic Equities
-- **SDK Class**: `S1DispersionBlueprintBot`
-- **Structural Mechanism**: Neutral dispersion basket pairing HIP-3 synthetic equities against an index anchor using passive Alo maker quotes while isolating and disabling directional Mode 1.
-- **Core Formula**: `dispersion_z = (basket_rel_return - index_anchor_return) / max(rolling_std, eps)`
-- **Live-Brain Oracle Hook**: `get_hl_pre_trade_weather + get_polygon_macro_weather`
+### 1. S1-Gaia Mode 2: Smart-Tilt Equity Dispersion Seesaw (65:35), USGS 0.1s Seismic Shield & Off-Hours Time-Machine (`s1_equity_dispersion_basket`)
+- **Market Pillar**: Market 1: HIP-3 Synthetic Equities x GAIA 9-Domain Earth Sensors
+- **SDK Class**: `S1DispersionBlueprintBot` (alias: `S1GaiaSmartSeesawBlueprintBot`)
+- **Structural Mechanism**: Maintains a crash-insured beta-hedged seesaw (50:50 baseline, Mode 1 isolated/disabled) and upgrades three live capabilities directly wired to APEXORACLE GAIA Weather Station: (1) Smart-Tilt Seesaw (50:50 -> 65:35) ONLY when an OOS-proven GAIA 9-domain shock (|Z| >= 2.0) aligns with L4 sector specialist SNIPER_TAKER_PRO wallet flow (retaining >=35% opposing crash insurance), (2) USGS 0.1s Industrial Geofence Seismic Brake & Distant Panic Fade across 10 Taiwan/Japan semiconductor fabs and Chile/Peru copper mines (protecting LONG legs in <0.1s before news headlines on direct hits while fading M6+ zero-damage distant headline panic when Snipers are calm), and (3) Weekend/Overnight Time-Machine Arbitrage capturing NOAA cold-wave, Steam CCU, and Polygon macro shocks while CME/NYSE/TSE cash venues are closed. Open-Blueprint x Live-Brain separation: static seesaw code without live APEXORACLE 9-domain + L4 specialist sniper telemetry fails against real informed flow.
+- **Core Formula**: `seesaw_weights = (0.65, 0.35) if (oos_proven and abs(gaia_z) >= 2.0 and sign(gaia_z * oos_sign) == sign(sector_sniper_bias)) else (0.50, 0.50); usgs_long_brake = (geofence_hazard >= 55.0)`
+- **Live-Brain Oracle Hook**: `get_hl_pre_trade_weather + get_polygon_macro_weather + get_gaia_earth_9domain_and_318coin_correlation_matrix`
 - **Key Guardrails**:
-  - Passive Alo maker only; zero aggressive leg chasing
-  - Mode 1 directional semi pair strictly isolated and disabled
-  - Fail-closed veto when L4 Sniper burst ratio >= 3.0 or macro shock index >= 70
+  - 65:35 crash-insured smart tilt only on OOS-proven GAIA |Z| >= 2.0 + aligned specialist sniper flow; Mode 1 directional pair isolated/disabled
+  - <0.1s USGS 10-site geofence LONG brake (hazard >= 55) on direct hits vs zero-damage M6+ distant headline panic fade when Snipers are calm
+  - Off-hours HIP-3 oracle +/-1% clamp guard (veto >= 0.85%) and fail-closed Live-Brain veto when Weather Station API is unreachable
 
 ### 2. Sigma (Σ) HyperEVM Read-Precompile Atomic Arbitrage (`sigma_hyperevm_precompile_atomic`)
 - **Market Pillar**: Market 1/2: HyperEVM x HyperCore
