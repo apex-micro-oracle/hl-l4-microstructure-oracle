@@ -1,4 +1,4 @@
-# APEX 4-Market Structural Quant, GAIA 9-Domain, 4 Shovels, COMMONS & 21 MCP Oracle
+# APEX Non-Gambling Wealth & 4-Market Quant, GAIA 2853 DOI, 4 Shovels & 21 MCP Oracle
 
 > Zero-auth, read-only remote MCP server & `/llms.txt` market microstructure weather oracle for Hyperliquid.
 
@@ -9,6 +9,8 @@
 - **Agent Index (`llms.txt` / `llms-full.txt`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt`
 - **Open-Recipe Spec (HTML / JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe`
 - **Open-Blueprint 4-Market Spec (HTML / JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint` | `OPEN_BLUEPRINT_4MARKET.md`
+- **Awesome Non-Gambling AI Quant Textbook (Free EPUB3 & PDF)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/awesome-quant` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-textbook.pdf` | `AWESOME_NON_GAMBLING_AI_QUANT.md`
+- **Empirical Microstructure & GAIA 2,853-Pair Null-Result Paper (`CITATION.cff`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper.pdf` | `EMPIRICAL_MICROSTRUCTURE_PAPER.md` | `CITATION.cff`
 - **API Error-String Reverse-Lookup Dictionary (6 Traps, EN/JA)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary` | `ERROR_STRING_DICTIONARY.md`
 - **GAIA 9-Domain x 318-Coin Matrix (2,853 pairs)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix` | **4 Shovel Storefronts** | **APEX-COMMONS & Contributor Guild** (`21 MCP tools`)
 - **Zero-Friction Python `urllib` UA Note**: Cloudflare `*.workers.dev` blocks bare `Python-urllib/*` with HTTP 403 `error code: 1010`; pass `headers={"User-Agent": "apex-hl-oracle/1.2"}` or read bare-`urllib`-compatible static GitHub Raw mirrors: `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms.txt` | `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/ERROR_STRING_DICTIONARY.md`

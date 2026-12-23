@@ -10,6 +10,10 @@
 - `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe` — Machine-readable Open-Recipe JSON (formulas, OOS benchmarks, VIP auth examples)
 - `https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` — API Error-String Reverse-Lookup Monopoly Dictionary (6 real-battle traps, EN/JA, `FAQPage` JSON-LD)
 - `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary` — Filterable Error Dictionary JSON (`?q=` / `?code=` for `unifiedAccount`, `100000`, `ERR-5003`, `ToSTNeT-3`, `T+2`, `1010`)
+- `https://apex-headless-oracle.apex-micro-oracle.workers.dev/awesome-quant` — Third-Way Non-Gambling AI Quant Textbook & Awesome 4-Axis Comparison Map (Free EPUB3/PDF: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-textbook.pdf`)
+- `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/awesome-quant` — Filterable Awesome Non-Gambling Quant JSON (`?category=` / `?q=`)
+- `https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper` — Empirical Microstructure & GAIA 9-Domain 2,853-Pair Null-Result Paper (`CITATION.cff`, PDF: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper.pdf`)
+- `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/paper` — Machine-readable Empirical Paper JSON (3 pillars, BibTeX, DOI status)
 - `https://apex-headless-oracle.apex-micro-oracle.workers.dev/robots.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/sitemap.xml` — Search engine crawl index
 - `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` — Full single-fetch AI agent whitepaper, 21-tool MCP guide, GAIA 9-domain x 318-coin (2,853 pairs), 4 Shovels, APEX-COMMONS & Contributor Guild
 - **Zero-Friction Python `urllib` UA Note**: Avoid Cloudflare `*.workers.dev` `error code: 1010` on bare `Python-urllib` with `urllib.request.Request(url, headers={"User-Agent": "apex-hl-oracle/1.2"})`, or fetch bare-`urllib`-safe GitHub Raw mirror `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms.txt` (`ERROR_STRING_DICTIONARY.md`).

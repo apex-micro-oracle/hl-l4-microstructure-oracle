@@ -17,6 +17,8 @@ apex-hl-oracle demo-dry-run
 - **Open-Blueprint JSON**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint`
 - **Open-Recipe JSON**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe`
 - **API Error-String Reverse-Lookup Dictionary (6 Traps, EN/JA)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary`
+- **Awesome Non-Gambling AI Quant Textbook (Free EPUB3/PDF)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/awesome-quant` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/awesome-quant` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-textbook.pdf`
+- **Empirical Microstructure & GAIA 9-Domain 2,853-Pair Paper (`CITATION.cff`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/paper` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper.pdf`
 - **Zero-Friction Python `urllib` UA Note**: Pass `headers={"User-Agent": "apex-hl-oracle/1.2"}` to avoid Cloudflare `*.workers.dev` `error code: 1010`, or read bare-`urllib`-compatible GitHub Raw mirror `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms.txt` (`ERROR_STRING_DICTIONARY.md`).
 - **GAIA 9-Domain Open Matrix (JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix` (includes `UNCORRELATED_NULL_RESULT` rows)
 - **GAIA 9-Domain Live Weather (0ms VIP / x402)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather`

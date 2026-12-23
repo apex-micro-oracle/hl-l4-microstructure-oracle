@@ -8,8 +8,8 @@
   "exported_rows_count": 2853,
   "counts_by_class": {
     "CONFIRMED_CAUSAL_LINK": 35,
-    "CANDIDATE_COMPOSITE_HINT": 486,
-    "UNCORRELATED_NULL_RESULT": 2332
+    "CANDIDATE_COMPOSITE_HINT": 404,
+    "UNCORRELATED_NULL_RESULT": 2414
   },
   "source_mode": "live_lab_csv",
   "excluded_restricted_sources": [

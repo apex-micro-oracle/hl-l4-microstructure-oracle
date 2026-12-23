@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark, or empirical paper, please cite it using the metadata below."
+title: "Empirical Microstructure of On-Chain Perpetual Markets and Multi-Domain Exogenous Signals: Consensus Latency Asymmetry (730 ms), L4 Wallet Taxonomy Across 8.52M Fills, and Open Null-Result Benchmarks Across 2,853 Signal-Asset Pairs"
+version: "1.2.1"
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/apex-micro-oracle/hl-l4-microstructure-oracle"
+url: "https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper"
+authors:
+  - name: "APEX Microstructure Research Collective"
+abstract: "Empirical microstructure study of Hyperliquid L4 perpetual markets (8.52M+ fills, 95,000+ wallets), 730ms consensus RTT asymmetry, FX-drift separation, and GAIA 9-domain x 318-coin (2,853 pairs including uncorrelated null results) reproducible open benchmark."
+keywords:
+  - "microstructure"
+  - "perpetual futures"
+  - "Hyperliquid"
+  - "consensus latency"
+  - "adverse selection"
+  - "NOAA"
+  - "USGS"
+  - "Steam"
+  - "openFDA"
+  - "SEC EDGAR"
+  - "EDINET"
+  - "prediction markets"
+  - "null results"
+  - "Model Context Protocol"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/apexmicro/hyperliquid-l4-microstructure-benchmarks"
+    description: "Hugging Face open benchmark dataset"
+preferred-citation:
+  type: article
+  title: "Empirical Microstructure of On-Chain Perpetual Markets and Multi-Domain Exogenous Signals: Consensus Latency Asymmetry (730 ms), L4 Wallet Taxonomy Across 8.52M Fills, and Open Null-Result Benchmarks Across 2,853 Signal-Asset Pairs"
+  authors:
+    - name: "APEX Microstructure Research Collective"
+  year: 2026
+  url: "https://apex-headless-oracle.apex-micro-oracle.workers.dev/paper"
