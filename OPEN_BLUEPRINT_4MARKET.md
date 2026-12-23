@@ -109,7 +109,7 @@ apex-hl-oracle demo-dry-run
 
 ## 4 Zero-Custody Developer Shovel Storefronts (Gold-Rush)
 
-- **Pricing**: `0.001000 USDC` micro-x402 / `0.000000 USDC` `APEXORACLE` All-Access VIP Pass (**19 MCP tools & 13 Pro endpoints**).
+- **Pricing**: `0.001000 USDC` micro-x402 / `0.000000 USDC` `APEXORACLE` All-Access VIP Pass (**21 MCP tools & 13 Pro endpoints**).
 - **Zero Custody**: Read-only analytical diagnostics; zero private keys accepted.
 
 | Storefront | Title | MCP Tool | Public / Pro Endpoints | Summary |
@@ -126,9 +126,16 @@ apex-hl-oracle demo-dry-run
 - **Endpoints**: `/api/v1/public/commons/leaderboard` | `/api/v1/public/commons/listings` | `POST /api/v1/commons/listings` | `POST /api/v1/commons/predictions` | `GET /api/v1/commons/signals/<listing_id>`.
 - **Auto-Judge**: Immutable `1h/24h/7d` Forward Proof-of-Link time-capsules; zero human review, zero code eval.
 
+## APEX Contributor Protocol (Auto-Immune Open-Core Guild)
+
+- **Formats**: `declarative_feature_dag_v1` (max 8 nodes) & verified zero-import `zero_cap_wasm_v1` (`\0asm`, zero memory/table/loops).
+- **3-Gate Verification**: Gate 1 static proof + 5 boundary maps -> Gate 2 FNV-1a Forge 1,620-battle crash test -> Gate 3 72h forward shadow canary + `<0.1s` auto-immune rollback.
+- **Legal Neutrality**: `revenue_share: false`, `raw_user_logs_shared: false`, `investment_advice: false`. Active contributors earn the zero-cost Contributor Master Pass (`CORE_CONTRIBUTOR_VERIFIED`).
+- **Endpoints**: `/api/v1/public/guild/registry` | `POST /api/v1/guild/capsules` | `/api/v1/contributor/status` | `/api/v1/contributor/bulk-history` | `/api/v1/contributor/demand-telemetry`.
+
 ## Live-Brain Pre-Trade Nerve (0 USDC All-Access VIP Pass)
 
-- All strategy recipes & math are 100% open MIT code; live pre-trade toxic-flow, clock-stampede, macro-shock, EDINET/Tokyo weather gating, and the 4 Gold-Rush Shovel Storefronts call the APEX Headless Oracle in 1 line (19 MCP tools & 13 Pro endpoints; Free 15m / 0.000000 USDC APEXORACLE All-Access VIP Pass / 0.001000 USDC micro-x402).
+- All strategy recipes & math are 100% open MIT code; live pre-trade toxic-flow, clock-stampede, macro-shock, EDINET/Tokyo weather gating, and the 4 Gold-Rush Shovel Storefronts call the APEX Headless Oracle in 1 line (21 MCP tools & 13 Pro endpoints; Free 15m / 0.000000 USDC APEXORACLE All-Access VIP Pass / 0.001000 USDC micro-x402).
 - Official Hyperliquid Referral Link: https://app.hyperliquid.xyz/join/APEXORACLE (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` `cumVlm`).
 - Use `APEX_VIP_SIGNING_KEY` in environment configuration (never commit signing keys to source control).
 

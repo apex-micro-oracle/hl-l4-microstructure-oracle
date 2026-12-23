@@ -6,10 +6,12 @@ Strictly descriptive market-structure software provided AS-IS under MIT License
 
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass
 import json
+import struct
 import time
-from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 import urllib.parse
 import urllib.request
 
@@ -114,6 +116,111 @@ def sign_all_access_vip_headers(
         resource_path="/api/v1/pro/*",
         timestamp=timestamp,
     )
+
+
+def build_contributor_pass_headers(
+    contributor_signing_key: str,
+    *,
+    resource_path: str = "/api/v1/contributor/*",
+    timestamp: Optional[int] = None,
+) -> Dict[str, str]:
+    """Build gasless EIP-191 Contributor Master Pass headers using pure stdlib secp256k1."""
+    key = str(contributor_signing_key or "").strip()
+    if not key:
+        raise ValueError("contributor_signing_key is required")
+    address = signing_key_to_address(key)
+    ts = int(timestamp) if timestamp is not None else int(time.time())
+    msg = (
+        f"APEX-CONTRIBUTOR-MASTER-PASS-V1\n"
+        f"address:{address.lower()}\n"
+        f"timestamp:{ts}\n"
+        f"resource:{resource_path.strip()}"
+    )
+    sig = personal_sign_hex(msg, key)
+    return {
+        "X-APEX-CONTRIBUTOR-ADDRESS": address,
+        "X-APEX-CONTRIBUTOR-TIMESTAMP": str(ts),
+        "X-APEX-CONTRIBUTOR-SIGNATURE": sig,
+    }
+
+
+def _uleb128_sdk(value: int) -> bytes:
+    n = int(value)
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n != 0:
+            b |= 0x80
+        out.append(b)
+        if n == 0:
+            break
+    return bytes(out)
+
+
+def build_minimal_zero_cap_wasm_base64(
+    ops_spec: Sequence[Union[str, Tuple[Any, ...], Mapping[str, Any]]],
+    num_params: int = 1,
+) -> str:
+    """Build a valid zero-import `\0asm` module exporting `compute_z` encoded as Base64."""
+    arity = int(num_params)
+    if not (1 <= arity <= 4):
+        raise ValueError("wasm_invalid_arity")
+    simple = {
+        "f64.abs": 0x99,
+        "f64.neg": 0x9A,
+        "f64.add": 0xA0,
+        "f64.sub": 0xA1,
+        "f64.mul": 0xA2,
+        "f64.div": 0xA3,
+        "f64.min": 0xA4,
+        "f64.max": 0xA5,
+    }
+    instr = bytearray()
+    for item in ops_spec:
+        if isinstance(item, str):
+            instr.append(simple[item.strip()])
+        elif isinstance(item, tuple):
+            op = str(item[0]).strip()
+            if op == "local.get":
+                instr.append(0x20)
+                instr.extend(_uleb128_sdk(int(item[1])))
+            elif op == "f64.const":
+                instr.append(0x44)
+                instr.extend(struct.pack("<d", float(item[1])))
+            else:
+                instr.append(simple[op])
+        elif isinstance(item, Mapping):
+            op = str(item.get("op") or "").strip()
+            if op == "local.get":
+                instr.append(0x20)
+                instr.extend(_uleb128_sdk(int(item["index"])))
+            elif op == "f64.const":
+                instr.append(0x44)
+                instr.extend(struct.pack("<d", float(item["value"])))
+            else:
+                instr.append(simple[op])
+        else:
+            raise ValueError("invalid_wasm_op_spec")
+    instr.append(0x0B)
+
+    def _sec(sid: int, body: bytes) -> bytes:
+        return bytes([sid]) + _uleb128_sdk(len(body)) + body
+
+    type_body = _uleb128_sdk(1) + bytes([0x60]) + _uleb128_sdk(arity) + bytes([0x7C] * arity) + _uleb128_sdk(1) + bytes([0x7C])
+    func_body = _uleb128_sdk(1) + _uleb128_sdk(0)
+    ex_name = b"compute_z"
+    export_body = _uleb128_sdk(1) + _uleb128_sdk(len(ex_name)) + ex_name + bytes([0x00]) + _uleb128_sdk(0)
+    fn_body = _uleb128_sdk(0) + bytes(instr)
+    code_body = _uleb128_sdk(1) + _uleb128_sdk(len(fn_body)) + fn_body
+    wasm = (
+        b"\x00asm\x01\x00\x00\x00"
+        + _sec(1, type_body)
+        + _sec(3, func_body)
+        + _sec(7, export_body)
+        + _sec(10, code_body)
+    )
+    return base64.b64encode(wasm).decode("ascii")
 
 
 class ApexOracleClient:
@@ -629,6 +736,152 @@ class ApexOracleClient:
         if x402_payment_header:
             headers["X-PAYMENT"] = x402_payment_header
         return _invoke_transport(self._transport, f"{self.base_url}{path}", headers)
+
+    def _reject_hex64_in_capsule_payload(self, obj: Any, *, in_capsule_spec: bool = False) -> None:
+        if isinstance(obj, Mapping):
+            for k, v in obj.items():
+                kl = str(k).strip().lower()
+                if in_capsule_spec and kl == "wasm_base64":
+                    if isinstance(v, str):
+                        s = v.strip()
+                        raw = s[2:] if s.lower().startswith("0x") else s
+                        if len(raw) == 64 and all(c in "0123456789abcdefABCDEF" for c in raw):
+                            raise ValueError("signing_secret_rejected_zero_custody")
+                        continue
+                self._reject_hex64_in_capsule_payload(v, in_capsule_spec=(kl == "capsule_spec"))
+        elif isinstance(obj, (list, tuple)):
+            for item in obj:
+                self._reject_hex64_in_capsule_payload(item, in_capsule_spec=False)
+        elif isinstance(obj, str):
+            s = obj.strip()
+            raw = s[2:] if s.lower().startswith("0x") else s
+            if len(raw) == 64 and all(c in "0123456789abcdefABCDEF" for c in raw):
+                raise ValueError("signing_secret_rejected_zero_custody")
+
+    def get_guild_registry(
+        self,
+        *,
+        target_coin: str = "",
+        status_filter: str = "ALL",
+        limit: int = 20,
+    ) -> Dict[str, Any]:
+        """Browse the APEX Contributor Guild open-core capsule registry."""
+        q = urllib.parse.urlencode(
+            {
+                "target_coin": str(target_coin or "").strip().upper(),
+                "status_filter": str(status_filter or "ALL").strip().upper(),
+                "limit": int(limit),
+            }
+        )
+        path = f"/api/v1/public/guild/registry?{q}"
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", {"Accept": "application/json"})
+
+    def inspect_guild_capsule(
+        self,
+        capsule_id: str,
+        *,
+        include_shadow_log: bool = True,
+    ) -> Dict[str, Any]:
+        """Inspect a Guild capsule's Forge 1,620 badge, 72h shadow log & auto-immune proof."""
+        cid = urllib.parse.quote(str(capsule_id or "").strip().lower(), safe="")
+        q = urllib.parse.urlencode({"include_shadow_log": "true" if include_shadow_log else "false"})
+        path = f"/api/v1/public/guild/capsules/{cid}?{q}"
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", {"Accept": "application/json"})
+
+    def submit_guild_capsule(
+        self,
+        capsule_payload: Mapping[str, Any],
+        *,
+        contributor_signing_key: Optional[str] = None,
+        signature: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Submit a zero-capability DAG or Wasm feature capsule to the Contributor Guild."""
+        self._reject_hex64_in_capsule_payload(capsule_payload)
+        body = dict(capsule_payload)
+        cid = str(body.get("capsule_id") or "").strip().lower()
+        target_coin = str(body.get("target_coin") or "").strip().upper()
+        c_fmt = str(body.get("capsule_format") or "").strip()
+        ts_sec = int(body["timestamp"]) if body.get("timestamp") is not None else (int(time.time()) if timestamp is None else int(timestamp))
+        contrib_addr = str(body.get("contributor_address") or "").strip()
+        if contributor_signing_key and not contrib_addr:
+            contrib_addr = signing_key_to_address(contributor_signing_key)
+        sig_hex = str(signature or body.get("signature") or "").strip()
+        if not sig_hex:
+            if not contributor_signing_key:
+                raise ValueError("contributor_signing_key_or_signature_required")
+            challenge = (
+                "APEX-GUILD-CAPSULE-V1\n"
+                f"capsule_id:{cid}\n"
+                f"contributor:{contrib_addr.lower()}\n"
+                f"target_coin:{target_coin}\n"
+                f"format:{c_fmt}\n"
+                f"timestamp:{ts_sec}"
+            )
+            sig_hex = personal_sign_hex(challenge, contributor_signing_key)
+        body["capsule_id"] = cid
+        body["target_coin"] = target_coin
+        body["contributor_address"] = contrib_addr
+        body["timestamp"] = ts_sec
+        body["signature"] = sig_hex
+        path = "/api/v1/guild/capsules"
+        body_bytes = json.dumps(body, separators=(",", ":")).encode("utf-8")
+        headers = self._build_headers(path, timestamp=ts_sec, is_post_json=True)
+        if contributor_signing_key:
+            headers.update(build_contributor_pass_headers(contributor_signing_key, resource_path=path, timestamp=ts_sec))
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", headers, body_bytes)
+
+    def _contributor_get(
+        self,
+        path: str,
+        *,
+        contributor_signing_key: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        headers: Dict[str, str] = {"Accept": "application/json"}
+        key = contributor_signing_key or self.vip_signing_key
+        if key:
+            headers.update(build_contributor_pass_headers(key, resource_path=path, timestamp=timestamp))
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", headers)
+
+    def get_contributor_status(
+        self,
+        *,
+        contributor_signing_key: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Query Contributor Master Pass status & privileges."""
+        return self._contributor_get(
+            "/api/v1/contributor/status",
+            contributor_signing_key=contributor_signing_key,
+            timestamp=timestamp,
+        )
+
+    def get_contributor_bulk_history(
+        self,
+        *,
+        contributor_signing_key: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch 0-USDC realtime + bulk history & active guild ensembles."""
+        return self._contributor_get(
+            "/api/v1/contributor/bulk-history",
+            contributor_signing_key=contributor_signing_key,
+            timestamp=timestamp,
+        )
+
+    def get_contributor_demand_telemetry(
+        self,
+        *,
+        contributor_signing_key: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch anonymous aggregate Global AI Demand Telemetry & beta sensors."""
+        return self._contributor_get(
+            "/api/v1/contributor/demand-telemetry",
+            contributor_signing_key=contributor_signing_key,
+            timestamp=timestamp,
+        )
 
     def call_mcp_tool(self, name: str, arguments: Optional[Mapping[str, Any]] = None, *, req_id: int = 1, timestamp: Optional[int] = None) -> Dict[str, Any]:
         payload = {
@@ -1189,3 +1442,94 @@ def get_commons_signal(
         x402_payment_header=x402_payment_header,
         transport=transport,
     ).get_commons_signal(listing_id, timestamp=timestamp)
+
+
+def get_guild_registry(
+    *,
+    target_coin: str = "",
+    status_filter: str = "ALL",
+    limit: int = 20,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_guild_registry(
+        target_coin=target_coin,
+        status_filter=status_filter,
+        limit=limit,
+    )
+
+
+def inspect_guild_capsule(
+    capsule_id: str,
+    *,
+    include_shadow_log: bool = True,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).inspect_guild_capsule(
+        capsule_id,
+        include_shadow_log=include_shadow_log,
+    )
+
+
+def submit_guild_capsule(
+    capsule_payload: Mapping[str, Any],
+    *,
+    contributor_signing_key: Optional[str] = None,
+    vip_signing_key: Optional[str] = None,
+    signature: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).submit_guild_capsule(
+        capsule_payload,
+        contributor_signing_key=contributor_signing_key,
+        signature=signature,
+        timestamp=timestamp,
+    )
+
+
+def get_contributor_status(
+    *,
+    contributor_signing_key: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_contributor_status(
+        contributor_signing_key=contributor_signing_key,
+        timestamp=timestamp,
+    )
+
+
+def get_contributor_bulk_history(
+    *,
+    contributor_signing_key: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_contributor_bulk_history(
+        contributor_signing_key=contributor_signing_key,
+        timestamp=timestamp,
+    )
+
+
+def get_contributor_demand_telemetry(
+    *,
+    contributor_signing_key: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_contributor_demand_telemetry(
+        contributor_signing_key=contributor_signing_key,
+        timestamp=timestamp,
+    )
