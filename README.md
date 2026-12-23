@@ -137,6 +137,37 @@ Return Project GAIA-APEX 9 legal real-world & digital open-data domains synchron
   - `domain_id` (`string`) (default: `""`): Optional domain filter (e.g. d1_noaa_gfs_energy, d4_usgs_seismic_geofence, d9_edinet_sec_edgar_filings).
   - `coin` (`string`) (default: `""`): Optional Hyperliquid symbol filter (e.g. BTC, xyz:TSM, xyz:NVDA, xyz:COPPER).
 
+### `get_318coin_server_technicals_and_funding`
+Zero-key superior drop-in to Alpha Vantage / CoinGecko MCP. Server-computed RSI-14, MACD histogram bps, EMA-20 deviation/state, 24h realized vol %, hourly/annualized funding APR %, mark-oracle basis bps, and OI tier across ~318 Hyperliquid crypto, equity, commodity & FX markets plus 1-line apex_sniper_warning (investment_advice: false).
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `coin` (`string`) (default: `""`): Optional symbol filter (case-insensitive exact or xyz: suffix match, e.g. BTC or TSM).
+  - `category` (`string`) (default: `""`): Optional asset category filter (CRYPTO_PERP, EQUITY_HIP3, COMMODITY_HIP3, FX_INDEX_HIP3).
+  - `limit` (`integer`) (default: `350`): Maximum number of coins to return (clamped 1..400, default 350).
+
+### `get_us_live_weather_alerts_and_energy_impact`
+Superior drop-in to stormstation247. US NOAA/NWS live severe alerts + GFS 4-hub weighted HDD/CDD shock Z-score paired with xyz:NATGAS & xyz:CL energy market impact Z-scores plus 1-line apex_sniper_warning (investment_advice: false).
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `focus_coin` (`string`) (default: `""`): Optional energy symbol filter (e.g. xyz:NATGAS, NATGAS, xyz:CL).
+
+### `get_us_jp_insider_filings_and_macro_register`
+1/20th-cost keyless drop-in to Gloria AI / FMP MCP. US SEC EDGAR Form 4 insider / 13D / 13F / 8-K + Japan FSA EDINET (PDL 1.0) activist/buyback + US Federal Register executive orders & tariff notices plus 1-line apex_sniper_warning (investment_advice: false).
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `ticker` (`string`) (default: `""`): Optional ticker or issuer filter (e.g. NVDA, TSLA, 7203).
+  - `region` (`string`) (default: `"ALL"`): Optional region filter (ALL, US, JP).
+
+### `check_multichain_gas_and_l1_preflight_congestion`
+Keyless Web3 pre-trade health & gas checker (superior to BlockRun / Etherscan MCP). Base, Arbitrum, Ethereum, Polygon & HyperEVM gas gwei/USD + Tokyo-measured Hyperliquid L1 730ms round-trip & :00 bot clock-burst congestion + global BGP/CDN health plus 1-line apex_sniper_warning (investment_advice: false).
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `chain` (`string`) (default: `"ALL"`): Optional chain filter (ALL, base, arbitrum, ethereum, polygon, hyperevm).
+
 ## Free Public JSON & Discovery Endpoints
 
 | Endpoint | Description |
@@ -145,20 +176,38 @@ Return Project GAIA-APEX 9 legal real-world & digital open-data domains synchron
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | Open-Recipe HTML disclosing classification & toxic-flow formulas |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe` | Machine-readable Open-Recipe JSON (formulas, OOS benchmarks, VIP auth examples) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | Concise Markdown discovery index for autonomous AI agents |
-| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 8 MCP tools, Pachinko-vs-Structural matrix & 4-way engineer comparison |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 13 MCP tools, Pachinko-vs-Structural matrix & 4-way engineer comparison |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/.well-known/mcp.json` | Standard MCP discovery manifest and tool metadata |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/weather` | Live global crowding index + 15m-delayed 8-coin & top-3 burst summary (when monetized) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/technicals-318` | Keyless 318-coin server-side technicals & funding digest (unlimited drop-in) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/us-weather-energy` | Public NOAA/GFS live US weather alerts × `xyz:NATGAS` & `xyz:CL` energy impact digest |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/filings-macro-radar` | Public US SEC EDGAR Form 4/13D/13F + Japan FSA EDINET PDL 1.0 + US Federal Register radar |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/preflight-gas-congestion` | Public 5-chain EVM gas + Tokyo-measured HL L1 `730ms` & `:00` clock-burst pre-flight health check |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/history` | Recent 60-minute HL Bot Crowding Index ring buffer |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/demand-pulse` | Anonymous aggregate query demand counts |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/health` | Edge service health and schema readiness |
+
+## Main-Street Zero-Key Superior Storefronts (Tools 10–13) & Anti-Trap Policy
+
+10. **`get_318coin_server_technicals_and_funding`** (`/api/v1/public/technicals-318` | `/api/v1/pro/technicals-318`): Keyless unlimited drop-in alternative to rate-limited Alpha Vantage / CoinGecko MCP with server-side computed metrics across ~318 Hyperliquid coins.
+11. **`get_us_live_weather_alerts_and_energy_impact`** (`/api/v1/public/us-weather-energy` | `/api/v1/pro/us-weather-energy`): NOAA/GFS live alerts joined with `xyz:NATGAS` & `xyz:CL` sector mapping at `0.001 USDC` (`x402`) / `0 USDC` VIP Pass vs `stormstation247`.
+12. **`get_us_jp_insider_filings_and_macro_register`** (`/api/v1/public/filings-macro-radar` | `/api/v1/pro/filings-macro-radar`): US SEC EDGAR Form 4/13D/13F + Japan FSA EDINET PDL 1.0 + US Federal Register unified radar at `0.001 USDC` (1/20th price vs Gloria AI / FMP MCP) / `0 USDC` VIP Pass.
+13. **`check_multichain_gas_and_l1_preflight_congestion`** (`/api/v1/public/preflight-gas-congestion` | `/api/v1/pro/preflight-gas-congestion`): 5-chain EVM gas + Tokyo-measured HL L1 `730ms` & `:00` clock-burst pre-flight health check vs BlockRun / Etherscan MCP.
+
+### Anti-Trap Policy
+
+- **Zero URL scraping resale**: Only licensed, zero-cost official open-data feeds and in-house L4 telemetry are served.
+- **Zero LLM token resale**: All indicators and digests are computed deterministically on the server (no wrapped third-party LLM markup).
+- **1-line `apex_sniper_warning` escort**: Every storefront response attaches a concise descriptive microstructure hazard escort line (`investment_advice: false`).
+- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: A single gasless EIP-191 signature (`resource:/api/v1/pro/*`) unlocks all 9 Pro endpoints (13 MCP tools) permanently at `0 USDC`.
 
 ## Pro Realtime 35-Coin Access: `0 USDC` Referral VIP Pass OR `x402` Base Mainnet USDC
 
 For high-frequency agent pipelines that need the full **0s realtime 35-coin snapshot**, minute-level 1m/5m burst radar, 60-minute history, and anonymous AI query demand pulse:
 
-- **Endpoint**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/tokyo-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/polygon-macro-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/edinet-weather`
-- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all 4 cross-market realtime feeds (Hyperliquid L4 35-coin + Tokyo Spot/FX + Polygon Macro & Weekend FX + Japan FSA EDINET = 8 MCP tools & 4 Pro endpoints) forever.
-- **Option B — `x402` Pay-Per-Call**: `0.005 USDC` (`5000` atomic units) per request
+- **Endpoint**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/tokyo-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/polygon-macro-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/edinet-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/technicals-318` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/us-weather-energy` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/filings-macro-radar` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/preflight-gas-congestion`
+- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all cross-market realtime feeds and main-street zero-key superior storefronts (13 MCP tools & 9 Pro endpoints) forever.
+- **Option B — `x402` Pay-Per-Call**: `0.005 USDC` (`5000` atomic units) for core bundle (`0.001 USDC` micro-tier on the 4 main-street storefront Pro endpoints)
 - **Network**: Base Mainnet (`eip155:8453`)
 - **Asset (USDC)**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
 - **Recipient (`payTo`)**: Pending operator configuration

@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import json
 import time
 from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
+import urllib.parse
 import urllib.request
 
 from apex_hl_oracle._crypto import personal_sign_hex, signing_key_to_address
@@ -281,6 +282,101 @@ class ApexOracleClient:
             "raw": raw,
         }
 
+    def _fetch_mainstreet_storefront(
+        self,
+        *,
+        public_path: str,
+        pro_path: str,
+        params: Mapping[str, Any],
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        use_pro = bool(self.vip_signing_key or self.x402_payment_header)
+        base_path = pro_path if use_pro else public_path
+        clean_params = {k: str(v).strip() for k, v in params.items() if v is not None and str(v).strip() != ""}
+        query = ("?" + urllib.parse.urlencode(clean_params)) if clean_params else ""
+        headers = (
+            self._build_headers("/api/v1/pro/*", timestamp=timestamp)
+            if (use_pro and self.vip_signing_key)
+            else self._build_headers(base_path, timestamp=timestamp)
+        )
+        raw = _invoke_transport(self._transport, f"{self.base_url}{base_path}{query}", headers)
+        return {
+            "ok": True,
+            "investment_advice": False,
+            "trading_signal": False,
+            "commercial_redistribution_clean": True,
+            "tier": "pro" if use_pro else "public",
+            "endpoint": base_path,
+            "raw": raw,
+        }
+
+    def get_318coin_technicals(
+        self,
+        coin: str = "",
+        category: str = "",
+        limit: int = 350,
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch keyless 318-coin server-side technicals & funding (Pro VIP/x402 or Public)."""
+        bounded_limit = max(1, min(int(limit), 500))
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/technicals-318",
+            pro_path="/api/v1/pro/technicals-318",
+            params={
+                "coin": str(coin or "").strip(),
+                "category": str(category or "").strip().upper(),
+                "limit": bounded_limit,
+            },
+            timestamp=timestamp,
+        )
+
+    def get_us_weather_energy_impact(
+        self,
+        focus_coin: str = "",
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch US NOAA/GFS live weather alerts & energy perp impact (Pro VIP/x402 or Public)."""
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/us-weather-energy",
+            pro_path="/api/v1/pro/us-weather-energy",
+            params={"focus_coin": str(focus_coin or "").strip()},
+            timestamp=timestamp,
+        )
+
+    def get_filings_and_macro_radar(
+        self,
+        ticker: str = "",
+        region: str = "ALL",
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch US SEC EDGAR + Japan FSA EDINET + Federal Register radar (Pro VIP/x402 or Public)."""
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/filings-macro-radar",
+            pro_path="/api/v1/pro/filings-macro-radar",
+            params={
+                "ticker": str(ticker or "").strip().upper(),
+                "region": str(region or "ALL").strip().upper(),
+            },
+            timestamp=timestamp,
+        )
+
+    def check_preflight_gas_and_congestion(
+        self,
+        chain: str = "ALL",
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch 5-chain EVM gas + Tokyo-measured HL L1 pre-flight congestion check (Pro VIP/x402 or Public)."""
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/preflight-gas-congestion",
+            pro_path="/api/v1/pro/preflight-gas-congestion",
+            params={"chain": str(chain or "ALL").strip().upper()},
+            timestamp=timestamp,
+        )
+
     def call_mcp_tool(self, name: str, arguments: Optional[Mapping[str, Any]] = None, *, req_id: int = 1, timestamp: Optional[int] = None) -> Dict[str, Any]:
         payload = {
             "jsonrpc": "2.0",
@@ -534,3 +630,82 @@ def get_gaia_correlation_matrix(
         domain_id=domain_id,
         coin=coin,
     )
+
+
+def get_318coin_technicals(
+    coin: str = "",
+    category: str = "",
+    limit: int = 350,
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).get_318coin_technicals(coin=coin, category=category, limit=limit, timestamp=timestamp)
+
+
+def get_us_weather_energy_impact(
+    focus_coin: str = "",
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).get_us_weather_energy_impact(focus_coin=focus_coin, timestamp=timestamp)
+
+
+def get_filings_and_macro_radar(
+    ticker: str = "",
+    region: str = "ALL",
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).get_filings_and_macro_radar(ticker=ticker, region=region, timestamp=timestamp)
+
+
+def check_preflight_gas_and_congestion(
+    chain: str = "ALL",
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).check_preflight_gas_and_congestion(chain=chain, timestamp=timestamp)

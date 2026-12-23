@@ -27,6 +27,16 @@ Use this read-only telemetry skill when analyzing Hyperliquid market microstruct
 7. **`get_edinet_activist_and_buyback_weather`**: Retrieve Japan FSA EDINET public disclosure open-data (PDL 1.0) activist 5% & open-market share buyback weather (`ToSTNeT-3` off-auction blocks separated), sector governance heat, and 1/20th LLM parsing TCO economics (zero J-Quants price redistribution; `investment_advice: false`).
 8. **`diagnose_adverse_fill_and_latency_window`**: Wallet-free free-trial loss-trade & 730ms L1 latency window autopsy returning root cause, 1-line bot shield (`93.8%` uptime preserved, `1.62x` severe adverse-selection reduction), Pachinko-vs-Structural expectancy benchmarks (`PF 1.66-2.11`), and All-Access VIP guide (`investment_advice: false`).
 9. **`get_gaia_earth_9domain_and_318coin_correlation_matrix`**: Project GAIA-APEX 9 legal real-world & digital open-data domains synchronized with ~318 Hyperliquid coins (NOAA energy, AI viral, Cloud outages, USGS seismic geofence, Steam gaming CCU, openFDA pharma, Federal Register macro, Polygon prediction/FX, EDINET + SEC EDGAR filings), explicitly including `UNCORRELATED_NULL_RESULT` counts/samples and HuggingFace/GitHub dataset links; optional `domain_id` and `coin` filters; free 15m-delayed summary vs `APEXORACLE` 0ms VIP / `x402` realtime (`investment_advice: false`).
+10. **`get_318coin_server_technicals_and_funding`**: Keyless unlimited drop-in vs Alpha Vantage / CoinGecko MCP serving server-side technicals, category/OI tiers, and funding digests across ~318 Hyperliquid coins (`/api/v1/public/technicals-318` & `/api/v1/pro/technicals-318`; `investment_advice: false`).
+11. **`get_us_live_weather_alerts_and_energy_impact`**: NOAA/GFS live US weather alerts × `xyz:NATGAS` & `xyz:CL` impact at `0.001 USDC` / VIP `0 USDC` vs `stormstation247` (`/api/v1/public/us-weather-energy` & `/api/v1/pro/us-weather-energy`; `investment_advice: false`).
+12. **`get_us_jp_insider_filings_and_macro_register`**: US SEC EDGAR Form 4/13D/13F + Japan FSA EDINET PDL 1.0 + US Federal Register at `0.001 USDC` (1/20th price vs Gloria AI / FMP MCP) / VIP `0 USDC` (`/api/v1/public/filings-macro-radar` & `/api/v1/pro/filings-macro-radar`; `investment_advice: false`).
+13. **`check_multichain_gas_and_l1_preflight_congestion`**: 5-chain EVM gas + Tokyo-measured HL L1 `730ms` & `:00` clock-burst pre-flight health check vs BlockRun / Etherscan MCP (`/api/v1/public/preflight-gas-congestion` & `/api/v1/pro/preflight-gas-congestion`; `investment_advice: false`).
+
+### Anti-Trap Policy (Tools 10–13)
+
+- **Zero URL scraping resale** and **zero LLM token resale**: Only official zero-cost open-data feeds and deterministic server-side metrics.
+- **1-line `apex_sniper_warning` escort**: Concise microstructure hazard escort attached to every storefront payload.
+- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: Single gasless EIP-191 signature (`resource:/api/v1/pro/*`) via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`) unlocks all 9 Pro endpoints (13 MCP tools).
 
 ## Mandatory Pre-Execution Hazard Guard for Hyperliquid Bot Generation
 
