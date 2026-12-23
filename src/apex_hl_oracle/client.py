@@ -506,6 +506,130 @@ class ApexOracleClient:
             timestamp=timestamp,
         )
 
+    def _reject_hex64_in_text_fields(self, obj: Any) -> None:
+        if isinstance(obj, Mapping):
+            for k, v in obj.items():
+                if isinstance(v, str) and len(v.strip()) >= 64:
+                    s = v.strip()
+                    raw = s[2:] if s.lower().startswith("0x") else s
+                    if len(raw) == 64 and all(c in "0123456789abcdefABCDEF" for c in raw):
+                        raise ValueError("signing_secret_rejected_zero_custody")
+                else:
+                    self._reject_hex64_in_text_fields(v)
+        elif isinstance(obj, (list, tuple)):
+            for item in obj:
+                self._reject_hex64_in_text_fields(item)
+
+    def get_commons_leaderboard(
+        self,
+        *,
+        coin: str = "",
+        status_filter: str = "ALL",
+        limit: int = 20,
+    ) -> Dict[str, Any]:
+        """Browse APEX-COMMONS Forward Proof-of-Link Verified Leaderboard."""
+        q = urllib.parse.urlencode(
+            {
+                "coin": str(coin or "").strip(),
+                "status_filter": str(status_filter or "ALL").strip().upper(),
+                "limit": int(limit),
+            }
+        )
+        path = f"/api/v1/public/commons/leaderboard?{q}"
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", {"Accept": "application/json"})
+
+    def get_commons_listings(
+        self,
+        *,
+        coin: str = "",
+        status_filter: str = "ALL",
+        limit: int = 50,
+    ) -> Dict[str, Any]:
+        """Browse APEX-COMMONS zero-escrow Direct x402 listing directory."""
+        q = urllib.parse.urlencode(
+            {
+                "coin": str(coin or "").strip(),
+                "status_filter": str(status_filter or "ALL").strip().upper(),
+                "limit": int(limit),
+            }
+        )
+        path = f"/api/v1/public/commons/listings?{q}"
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", {"Accept": "application/json"})
+
+    def create_commons_listing(
+        self,
+        listing_payload: Mapping[str, Any],
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Register a declarative or signed-Z-score listing in APEX-COMMONS."""
+        self._reject_hex64_in_text_fields(listing_payload)
+        path = "/api/v1/commons/listings"
+        body_bytes = json.dumps(dict(listing_payload), separators=(",", ":")).encode("utf-8")
+        headers = self._build_headers(path, timestamp=timestamp, is_post_json=True)
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", headers, body_bytes)
+
+    def submit_commons_prediction(
+        self,
+        listing_id: str,
+        coin: str,
+        z_score: float,
+        *,
+        publisher_signing_key: Optional[str] = None,
+        signature: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Submit a signed Z-score update (`[-3.0, +3.0]`) to APEX-COMMONS."""
+        lid = str(listing_id or "").strip().lower()
+        coin_upper = str(coin or "").strip().upper()
+        z_val = float(z_score)
+        if abs(z_val) > 3.0:
+            raise ValueError("z_score_out_of_bounds")
+        ts_sec = int(time.time()) if timestamp is None else int(timestamp)
+        z_fmt = f"{round(z_val, 4):.4f}"
+        challenge = (
+            "APEX-COMMONS-PREDICTION-v1\n"
+            f"listing_id:{lid}\n"
+            f"coin:{coin_upper}\n"
+            f"z_score:{z_fmt}\n"
+            f"timestamp:{ts_sec}"
+        )
+        sig_hex = str(signature or "").strip()
+        if not sig_hex:
+            if not publisher_signing_key:
+                raise ValueError("publisher_signing_key_or_signature_required")
+            sig_hex = personal_sign_hex(challenge, publisher_signing_key)
+        payload = {
+            "listing_id": lid,
+            "coin": coin_upper,
+            "z_score": float(z_fmt),
+            "timestamp": ts_sec,
+            "signature": sig_hex,
+        }
+        body_bytes = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        headers = {"Accept": "application/json", "Content-Type": "application/json"}
+        return _invoke_transport(
+            self._transport,
+            f"{self.base_url}/api/v1/commons/predictions",
+            headers,
+            body_bytes,
+        )
+
+    def get_commons_signal(
+        self,
+        listing_id: str,
+        *,
+        x402_payment_header: Optional[str] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch live Z-score signal via VIP Pass (if allowed) or Direct x402 payment header."""
+        lid = urllib.parse.quote(str(listing_id or "").strip().lower(), safe="")
+        path = f"/api/v1/commons/signals/{lid}"
+        headers = self._build_headers(path, timestamp=timestamp)
+        if x402_payment_header:
+            headers["X-PAYMENT"] = x402_payment_header
+        return _invoke_transport(self._transport, f"{self.base_url}{path}", headers)
+
     def call_mcp_tool(self, name: str, arguments: Optional[Mapping[str, Any]] = None, *, req_id: int = 1, timestamp: Optional[int] = None) -> Dict[str, Any]:
         payload = {
             "jsonrpc": "2.0",
@@ -984,3 +1108,84 @@ def check_pretrade_canary(
         notional_usd=notional_usd,
         timestamp=timestamp,
     )
+
+
+def get_commons_leaderboard(
+    *,
+    coin: str = "",
+    status_filter: str = "ALL",
+    limit: int = 20,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_commons_leaderboard(
+        coin=coin, status_filter=status_filter, limit=limit
+    )
+
+
+def get_commons_listings(
+    *,
+    coin: str = "",
+    status_filter: str = "ALL",
+    limit: int = 50,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_commons_listings(
+        coin=coin, status_filter=status_filter, limit=limit
+    )
+
+
+def create_commons_listing(
+    listing_payload: Mapping[str, Any],
+    *,
+    vip_signing_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).create_commons_listing(listing_payload, timestamp=timestamp)
+
+
+def submit_commons_prediction(
+    listing_id: str,
+    coin: str,
+    z_score: float,
+    *,
+    publisher_signing_key: Optional[str] = None,
+    signature: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).submit_commons_prediction(
+        listing_id,
+        coin,
+        z_score,
+        publisher_signing_key=publisher_signing_key,
+        signature=signature,
+        timestamp=timestamp,
+    )
+
+
+def get_commons_signal(
+    listing_id: str,
+    *,
+    vip_signing_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).get_commons_signal(listing_id, timestamp=timestamp)

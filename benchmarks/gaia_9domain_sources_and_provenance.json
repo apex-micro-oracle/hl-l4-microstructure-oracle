@@ -7,9 +7,9 @@
   "domains_count": 9,
   "exported_rows_count": 2853,
   "counts_by_class": {
-    "CONFIRMED_CAUSAL_LINK": 15,
-    "CANDIDATE_COMPOSITE_HINT": 243,
-    "UNCORRELATED_NULL_RESULT": 2595
+    "CONFIRMED_CAUSAL_LINK": 16,
+    "CANDIDATE_COMPOSITE_HINT": 258,
+    "UNCORRELATED_NULL_RESULT": 2579
   },
   "source_mode": "live_lab_csv",
   "excluded_restricted_sources": [

@@ -33,7 +33,7 @@ title: "Project GAIA-APEX ― 地球・デジタル9分野 × Hyperliquid 318銘
 2. 無料 15分遅延 API: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix`
 3. 第9 MCP ツール `get_gaia_earth_9domain_and_318coin_correlation_matrix`（`domain_id`, `coin` フィルタ対応）を `POST https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp` から呼び出します。
 4. **0ms リアルタイム気象 & セクター別 L4 スナイパー活動度** は `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather`（`APEXORACLE` 0円 All-Access VIP Pass: https://app.hyperliquid.xyz/join/APEXORACLE または `x402` 0.005 USDC）で取得できます。
-5. **全17 MCP ツール & 13 Pro エンドポイント（4大ジーンズ＆スコップ屋含む）**: `Chronos 730ms Sim`（`simulate_chronos_730ms_reality_backtest`）・`Forge 1,620 Crash-Test`（`certify_forge_1620_crash_test`）・`Pure-PnL vs FX-Illusion Doctor`（`audit_pure_pnl_fx_illusion_and_sniper_damage`）・`0.1s Pre-Trade Canary`（`check_pretrade_canary_gatekeeper`）も同一 VIP パス（0円）または `0.001 USDC` micro-x402 で利用可能です。
+5. **全19 MCP ツール & 13 Pro エンドポイント（4大ジーンズ＆スコップ屋＋APEX-COMMONS含む）**: `Chronos 730ms Sim`（`simulate_chronos_730ms_reality_backtest`）・`Forge 1,620 Crash-Test`（`certify_forge_1620_crash_test`）・`Pure-PnL vs FX-Illusion Doctor`（`audit_pure_pnl_fx_illusion_and_sniper_damage`）・`0.1s Pre-Trade Canary`（`check_pretrade_canary_gatekeeper`）も同一 VIP パス（0円）または `0.001 USDC` micro-x402 で利用可能。さらに無人 M2M 相関バザール `APEX-COMMONS`（`browse_apex_commons_verified_leaderboard` / `inspect_apex_commons_link_and_capsule_proof`、Direct `x402`・`platform_escrow_usdc: 0.000000`）も搭載しています。
 
 ---
 

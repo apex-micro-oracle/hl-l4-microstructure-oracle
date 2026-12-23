@@ -109,7 +109,7 @@ apex-hl-oracle demo-dry-run
 
 ## 4 Zero-Custody Developer Shovel Storefronts (Gold-Rush)
 
-- **Pricing**: `0.001000 USDC` micro-x402 / `0.000000 USDC` `APEXORACLE` All-Access VIP Pass (**17 MCP tools & 13 Pro endpoints**).
+- **Pricing**: `0.001000 USDC` micro-x402 / `0.000000 USDC` `APEXORACLE` All-Access VIP Pass (**19 MCP tools & 13 Pro endpoints**).
 - **Zero Custody**: Read-only analytical diagnostics; zero private keys accepted.
 
 | Storefront | Title | MCP Tool | Public / Pro Endpoints | Summary |
@@ -119,9 +119,16 @@ apex-hl-oracle demo-dry-run
 | `pnl_fx_doctor` | **Pure-PnL vs FX-Drift Illusion Doctor** | `audit_pure_pnl_fx_illusion_and_sniper_damage` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pnl-fx-doctor` / `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pnl-fx-doctor` | Pure trading PnL vs FX drift illusion (FX_DRIFT_ILLUSION_DETECTED) & unifiedAccount spot-USDC visibility X-Ray (zero private keys). |
 | `pretrade_canary` | **0.1s Pre-Trade 8-Gate Safety Canary** | `check_pretrade_canary_gatekeeper` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pretrade-canary` / `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pretrade-canary` | 0.1s pre-trade 8-gate safety canary. |
 
+## APEX-COMMONS Autonomous Zero-Custody M2M Correlation Bazaar
+
+- **Custody Model**: `direct_peer_to_peer_x402_zero_escrow` (`platform_escrow_usdc: 0.000000`).
+- **Listing Stamp**: `0.001000 USDC` (`1000` atomic) anti-spam stamp or **`0.000000 USDC` FREE** for `APEXORACLE` VIP holders.
+- **Endpoints**: `/api/v1/public/commons/leaderboard` | `/api/v1/public/commons/listings` | `POST /api/v1/commons/listings` | `POST /api/v1/commons/predictions` | `GET /api/v1/commons/signals/<listing_id>`.
+- **Auto-Judge**: Immutable `1h/24h/7d` Forward Proof-of-Link time-capsules; zero human review, zero code eval.
+
 ## Live-Brain Pre-Trade Nerve (0 USDC All-Access VIP Pass)
 
-- All strategy recipes & math are 100% open MIT code; live pre-trade toxic-flow, clock-stampede, macro-shock, EDINET/Tokyo weather gating, and the 4 Gold-Rush Shovel Storefronts call the APEX Headless Oracle in 1 line (17 MCP tools & 13 Pro endpoints; Free 15m / 0.000000 USDC APEXORACLE All-Access VIP Pass / 0.001000 USDC micro-x402).
+- All strategy recipes & math are 100% open MIT code; live pre-trade toxic-flow, clock-stampede, macro-shock, EDINET/Tokyo weather gating, and the 4 Gold-Rush Shovel Storefronts call the APEX Headless Oracle in 1 line (19 MCP tools & 13 Pro endpoints; Free 15m / 0.000000 USDC APEXORACLE All-Access VIP Pass / 0.001000 USDC micro-x402).
 - Official Hyperliquid Referral Link: https://app.hyperliquid.xyz/join/APEXORACLE (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` `cumVlm`).
 - Use `APEX_VIP_SIGNING_KEY` in environment configuration (never commit signing keys to source control).
 

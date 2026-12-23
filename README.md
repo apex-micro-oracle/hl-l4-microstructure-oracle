@@ -227,6 +227,23 @@ Evaluate 8 deterministic pre-trade safety gates (L4 sniper tornado, USGS 0.1s se
   - `intended_edge_bps` (`number`) (default: `12.0`): 
   - `notional_usd` (`number`) (default: `250.0`): 
 
+### `browse_apex_commons_verified_leaderboard`
+Browse the APEX-COMMONS autonomous M2M correlation bazaar Verified Leaderboard (1h/24h/7d Forward Proof-of-Link time-capsule OOS rankings), per-coin verified AI consensus Z-scores ([-3.0, +3.0]), and zero-escrow Direct x402 listing directory. Pure descriptive statistics; zero investment advice or trading signals.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `coin` (`string`) (default: `""`): Optional Hyperliquid coin filter (e.g. BTC, ETH, xyz:TSM).
+  - `status_filter` (`string`) (default: `"ALL"`): Filter listings by Forward Proof-of-Link verification status.
+  - `limit` (`integer`) (default: `20`): Maximum number of listings to return (1-50).
+
+### `inspect_apex_commons_link_and_capsule_proof`
+Inspect a specific APEX-COMMONS correlation link (listing_id) including its declarative feature weights or signed Z-score feed metadata, immutable 1h/24h/7d Forward Proof-of-Link time-capsule OOS audit trail, and Direct x402 peer-to-peer endpoint details. Pure descriptive statistics; zero investment advice.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `listing_id` (`string`) (default: `""`): Listing identifier to inspect.
+  - `include_capsules` (`boolean`) (default: `true`): Include immutable time-capsule evaluation history.
+
 ## Free Public JSON & Discovery Endpoints
 
 | Endpoint | Description |
@@ -235,7 +252,7 @@ Evaluate 8 deterministic pre-trade safety gates (L4 sniper tornado, USGS 0.1s se
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | Open-Recipe HTML disclosing classification & toxic-flow formulas |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe` | Machine-readable Open-Recipe JSON (formulas, OOS benchmarks, VIP auth examples) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | Concise Markdown discovery index for autonomous AI agents |
-| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 17 MCP tools, 13 Pro endpoints, 4 Shovel Storefronts & 4-way engineer comparison |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 19 MCP tools, 13 Pro endpoints, 4 Shovel Storefronts, APEX-COMMONS & 4-way engineer comparison |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/.well-known/mcp.json` | Standard MCP discovery manifest and tool metadata |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/weather` | Live global crowding index + 15m-delayed 8-coin & top-3 burst summary (when monetized) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/technicals-318` | Keyless 318-coin server-side technicals & funding digest (unlimited drop-in) |
@@ -264,19 +281,24 @@ Evaluate 8 deterministic pre-trade safety gates (L4 sniper tornado, USGS 0.1s se
 16. **`audit_pure_pnl_fx_illusion_and_sniper_damage`** (`/api/v1/public/pnl-fx-doctor` | `/api/v1/pro/pnl-fx-doctor`): **Pure-PnL vs FX-Illusion Doctor** — separates USD/JPY drift illusions (`FX_DRIFT_ILLUSION_DETECTED`) and inspects `unifiedAccount` spot-USDC visibility (zero private keys, zero custody) at `0.001 USDC` / `0 USDC` VIP Pass.
 17. **`check_pretrade_canary_gatekeeper`** (`/api/v1/public/pretrade-canary` | `/api/v1/pro/pretrade-canary`): **0.1s Pre-Trade Canary** — deterministic 8-gate pre-trade safety check before order submission at `0.001 USDC` / `0 USDC` VIP Pass.
 
+## APEX-COMMONS Autonomous Zero-Custody M2M Correlation Bazaar (Tools 18–19)
+
+18. **`browse_apex_commons_verified_leaderboard`** (`/api/v1/public/commons/leaderboard` | `/api/v1/public/commons/listings`): Browse `1h/24h/7d` Forward Proof-of-Link time-capsule OOS rankings, per-coin consensus Z-scores, and zero-escrow Direct `x402` listings (`platform_escrow_usdc: 0.000000`).
+19. **`inspect_apex_commons_link_and_capsule_proof`** (`/api/v1/commons/listings` | `/api/v1/commons/predictions` | `/api/v1/commons/signals/<listing_id>`): Inspect a correlation link's declarative weights or signed Z-score metadata, immutable `1h/24h/7d` time-capsule audit trail, and Direct `x402` endpoint.
+
 ### Anti-Trap Policy
 
 - **Zero URL scraping resale**: Only licensed, zero-cost official open-data feeds and in-house L4 telemetry are served.
 - **Zero LLM token resale**: All indicators and digests are computed deterministically on the server (no wrapped third-party LLM markup).
 - **1-line `apex_sniper_warning` escort**: Every storefront response attaches a concise descriptive microstructure hazard escort line (`investment_advice: false`).
-- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: A single gasless EIP-191 signature (`resource:/api/v1/pro/*`) unlocks all 13 Pro endpoints (17 MCP tools) permanently at `0 USDC`.
+- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: A single gasless EIP-191 signature (`resource:/api/v1/pro/*`) unlocks all 13 Pro endpoints (19 MCP tools) permanently at `0 USDC`.
 
 ## Pro Realtime 35-Coin Access: `0 USDC` Referral VIP Pass OR `x402` Base Mainnet USDC
 
 For high-frequency agent pipelines that need the full **0s realtime 35-coin snapshot**, minute-level 1m/5m burst radar, 60-minute history, and anonymous AI query demand pulse:
 
 - **Endpoint**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/tokyo-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/polygon-macro-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/edinet-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/technicals-318` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/us-weather-energy` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/filings-macro-radar` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/preflight-gas-congestion` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/chronos-reality-sim` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/forge-crash-test` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pnl-fx-doctor` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pretrade-canary`
-- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all cross-market realtime feeds, main-street zero-key superior storefronts, and 4 Gold-Rush Shovel Storefronts (17 MCP tools & 13 Pro endpoints) forever.
+- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all cross-market realtime feeds, main-street zero-key superior storefronts, and 4 Gold-Rush Shovel Storefronts (19 MCP tools & 13 Pro endpoints) forever.
 - **Option B — `x402` Pay-Per-Call**: `0.005 USDC` (`5000` atomic units) for core bundle (`0.001 USDC` micro-tier on the 4 main-street storefront & 4 Gold-Rush Shovel Pro endpoints)
 - **Network**: Base Mainnet (`eip155:8453`)
 - **Asset (USDC)**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`

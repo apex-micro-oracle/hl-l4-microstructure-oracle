@@ -35,12 +35,14 @@ Use this read-only telemetry skill when analyzing Hyperliquid market microstruct
 15. **`certify_forge_1620_crash_test`**: **Forge 1,620 Crash-Test** — 6-vector 1,620-battle adversarial crash test & `APEX-FORGE-1620-CERT` badge (`/api/v1/public/forge-crash-test` & `/api/v1/pro/forge-crash-test`; `investment_advice: false`).
 16. **`audit_pure_pnl_fx_illusion_and_sniper_damage`**: **Pure-PnL vs FX-Illusion Doctor** — pure trading PnL vs FX drift illusion (`FX_DRIFT_ILLUSION_DETECTED`) & `unifiedAccount` spot-USDC visibility X-Ray, zero private keys (`/api/v1/public/pnl-fx-doctor` & `/api/v1/pro/pnl-fx-doctor`; `investment_advice: false`).
 17. **`check_pretrade_canary_gatekeeper`**: **0.1s Pre-Trade Canary** — deterministic 8-gate safety canary before order placement (`/api/v1/public/pretrade-canary` & `/api/v1/pro/pretrade-canary`; `investment_advice: false`).
+18. **`browse_apex_commons_verified_leaderboard`**: Browse `APEX-COMMONS` autonomous M2M correlation bazaar Verified Leaderboard (`1h/24h/7d` Forward Proof-of-Link OOS) and zero-escrow Direct `x402` listings (`investment_advice: false`).
+19. **`inspect_apex_commons_link_and_capsule_proof`**: Inspect an `APEX-COMMONS` correlation link, immutable `1h/24h/7d` time-capsule proof trail, and Direct `x402` endpoint (`investment_advice: false`).
 
 ### Anti-Trap Policy (Tools 10–17)
 
 - **Zero URL scraping resale** and **zero LLM token resale**: Only official zero-cost open-data feeds and deterministic server-side metrics.
 - **1-line `apex_sniper_warning` escort**: Concise microstructure hazard escort attached to every storefront payload.
-- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: Single gasless EIP-191 signature (`resource:/api/v1/pro/*`) via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`) unlocks all 13 Pro endpoints (17 MCP tools).
+- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: Single gasless EIP-191 signature (`resource:/api/v1/pro/*`) via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`) unlocks all 13 Pro endpoints (19 MCP tools).
 
 ## Mandatory Pre-Execution Hazard Guard for Hyperliquid Bot Generation
 
