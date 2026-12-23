@@ -20,8 +20,11 @@ __all__ = [
     "SigmaPrecompileBlueprintBot",
     "SixSafetyValvesPolicy",
     "TokyoPureJpyCrossBlueprintBot",
+    "audit_pnl_fx_doctor",
     "build_vip_headers",
+    "certify_forge_1620",
     "check_preflight_gas_and_congestion",
+    "check_pretrade_canary",
     "compute_l4_max_three_rung_ladder",
     "compute_s1_gaia_smart_tilt_weights",
     "diagnose_adverse_fill_window",
@@ -41,6 +44,7 @@ __all__ = [
     "personal_sign_hex",
     "sign_all_access_vip_headers",
     "signing_key_to_address",
+    "simulate_chronos_reality",
 ]
 
 from apex_hl_oracle._crypto import (
@@ -66,8 +70,11 @@ from apex_hl_oracle.blueprints import (
 from apex_hl_oracle.client import (
     ApexOracleClient,
     LiveBrainGateVerdict,
+    audit_pnl_fx_doctor,
     build_vip_headers,
+    certify_forge_1620,
     check_preflight_gas_and_congestion,
+    check_pretrade_canary,
     diagnose_adverse_fill_window,
     get_318coin_technicals,
     get_edinet_activist_buyback_weather,
@@ -80,6 +87,7 @@ from apex_hl_oracle.client import (
     get_tokyo_cross_market_weather,
     get_us_weather_energy_impact,
     sign_all_access_vip_headers,
+    simulate_chronos_reality,
 )
 from apex_hl_oracle.safety import (
     CycleStateSnapshot,

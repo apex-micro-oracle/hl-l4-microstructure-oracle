@@ -377,6 +377,135 @@ class ApexOracleClient:
             timestamp=timestamp,
         )
 
+    def simulate_chronos_reality(
+        self,
+        coin: str = "BTC",
+        execution_style: str = "hl_alo_first",
+        nominal_target_edge_bps: float = 10.0,
+        stop_loss_bps: float = 35.0,
+        trade_notional_usd: float = 500.0,
+        assumed_paper_latency_ms: float = 0.0,
+        trades_count: int = 100,
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Simulate 730ms L1 RTT & ~40% single-leg-miss reality vs 0ms paper illusion."""
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/chronos-reality-sim",
+            pro_path="/api/v1/pro/chronos-reality-sim",
+            params={
+                "coin": str(coin or "BTC").strip(),
+                "execution_style": str(execution_style or "hl_alo_first").strip().lower(),
+                "nominal_target_edge_bps": float(nominal_target_edge_bps),
+                "stop_loss_bps": float(stop_loss_bps),
+                "trade_notional_usd": float(trade_notional_usd),
+                "assumed_paper_latency_ms": float(assumed_paper_latency_ms),
+                "trades_count": max(1, min(int(trades_count), 10_000)),
+            },
+            timestamp=timestamp,
+        )
+
+    def certify_forge_1620(
+        self,
+        bot_name: str = "anonymous_hl_bot",
+        strategy_archetype: str = "cross_venue_arb",
+        max_leverage: float = 3.0,
+        has_one_leg_unwind_guard: bool = True,
+        uses_jpy_margin_venue: bool = False,
+        has_0545_rollover_cutoff: bool = True,
+        has_hip3_cash_hours_gate: bool = True,
+        has_oracle_1pct_clamp_guard: bool = True,
+        has_l1_rate_limit_governor: bool = True,
+        has_l4_sniper_pretrade_canary: bool = False,
+        max_single_cycle_loss_pct: float = 1.5,
+        partial_fill_min_notional_guard_usd: float = 11.5,
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Run 6-vector 1,620-battle adversarial crash test & APEX-FORGE-1620-CERT check."""
+        def _b(val: bool) -> str:
+            return "true" if bool(val) else "false"
+
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/forge-crash-test",
+            pro_path="/api/v1/pro/forge-crash-test",
+            params={
+                "bot_name": str(bot_name or "anonymous_hl_bot").strip(),
+                "strategy_archetype": str(strategy_archetype or "cross_venue_arb").strip().lower(),
+                "max_leverage": float(max_leverage),
+                "has_one_leg_unwind_guard": _b(has_one_leg_unwind_guard),
+                "uses_jpy_margin_venue": _b(uses_jpy_margin_venue),
+                "has_0545_rollover_cutoff": _b(has_0545_rollover_cutoff),
+                "has_hip3_cash_hours_gate": _b(has_hip3_cash_hours_gate),
+                "has_oracle_1pct_clamp_guard": _b(has_oracle_1pct_clamp_guard),
+                "has_l1_rate_limit_governor": _b(has_l1_rate_limit_governor),
+                "has_l4_sniper_pretrade_canary": _b(has_l4_sniper_pretrade_canary),
+                "max_single_cycle_loss_pct": float(max_single_cycle_loss_pct),
+                "partial_fill_min_notional_guard_usd": float(partial_fill_min_notional_guard_usd),
+            },
+            timestamp=timestamp,
+        )
+
+    def audit_pnl_fx_doctor(
+        self,
+        wallet_address: str = "",
+        base_fiat: str = "JPY",
+        start_usdc_balance: float = 1000.0,
+        start_fx_rate: float = 150.0,
+        end_fx_rate: float = 155.0,
+        gross_trading_pnl_usd: float = 0.0,
+        funding_pnl_usd: float = 0.0,
+        fees_paid_usd: float = 0.0,
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Audit pure trading PnL vs FX drift illusion & unifiedAccount spot-USDC X-Ray (zero custody)."""
+        raw_addr = str(wallet_address or "").strip()
+        hex_body = raw_addr[2:] if raw_addr.lower().startswith("0x") else raw_addr
+        if len(hex_body) == 64 and all(ch in "0123456789abcdefABCDEF" for ch in hex_body):
+            raise ValueError("signing_secret_rejected_zero_custody")
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/pnl-fx-doctor",
+            pro_path="/api/v1/pro/pnl-fx-doctor",
+            params={
+                "wallet_address": raw_addr,
+                "base_fiat": str(base_fiat or "JPY").strip().upper(),
+                "start_usdc_balance": float(start_usdc_balance),
+                "start_fx_rate": float(start_fx_rate),
+                "end_fx_rate": float(end_fx_rate),
+                "gross_trading_pnl_usd": float(gross_trading_pnl_usd),
+                "funding_pnl_usd": float(funding_pnl_usd),
+                "fees_paid_usd": float(fees_paid_usd),
+            },
+            timestamp=timestamp,
+        )
+
+    def check_pretrade_canary(
+        self,
+        coin: str = "BTC",
+        side: str = "MAKER_BOTH",
+        order_type: str = "ALO_MAKER",
+        venue: str = "hl_only",
+        intended_edge_bps: float = 12.0,
+        notional_usd: float = 250.0,
+        *,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Run 0.1s pre-trade 8-gate safety canary before order submission."""
+        return self._fetch_mainstreet_storefront(
+            public_path="/api/v1/public/pretrade-canary",
+            pro_path="/api/v1/pro/pretrade-canary",
+            params={
+                "coin": str(coin or "BTC").strip(),
+                "side": str(side or "MAKER_BOTH").strip().upper(),
+                "order_type": str(order_type or "ALO_MAKER").strip().upper(),
+                "venue": str(venue or "hl_only").strip().lower(),
+                "intended_edge_bps": float(intended_edge_bps),
+                "notional_usd": float(notional_usd),
+            },
+            timestamp=timestamp,
+        )
+
     def call_mcp_tool(self, name: str, arguments: Optional[Mapping[str, Any]] = None, *, req_id: int = 1, timestamp: Optional[int] = None) -> Dict[str, Any]:
         payload = {
             "jsonrpc": "2.0",
@@ -709,3 +838,149 @@ def check_preflight_gas_and_congestion(
         x402_payment_header=x402_payment_header,
         transport=transport,
     ).check_preflight_gas_and_congestion(chain=chain, timestamp=timestamp)
+
+
+def simulate_chronos_reality(
+    coin: str = "BTC",
+    execution_style: str = "hl_alo_first",
+    nominal_target_edge_bps: float = 10.0,
+    stop_loss_bps: float = 35.0,
+    trade_notional_usd: float = 500.0,
+    assumed_paper_latency_ms: float = 0.0,
+    trades_count: int = 100,
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).simulate_chronos_reality(
+        coin=coin,
+        execution_style=execution_style,
+        nominal_target_edge_bps=nominal_target_edge_bps,
+        stop_loss_bps=stop_loss_bps,
+        trade_notional_usd=trade_notional_usd,
+        assumed_paper_latency_ms=assumed_paper_latency_ms,
+        trades_count=trades_count,
+        timestamp=timestamp,
+    )
+
+
+def certify_forge_1620(
+    bot_name: str = "anonymous_hl_bot",
+    strategy_archetype: str = "cross_venue_arb",
+    max_leverage: float = 3.0,
+    has_one_leg_unwind_guard: bool = True,
+    uses_jpy_margin_venue: bool = False,
+    has_0545_rollover_cutoff: bool = True,
+    has_hip3_cash_hours_gate: bool = True,
+    has_oracle_1pct_clamp_guard: bool = True,
+    has_l1_rate_limit_governor: bool = True,
+    has_l4_sniper_pretrade_canary: bool = False,
+    max_single_cycle_loss_pct: float = 1.5,
+    partial_fill_min_notional_guard_usd: float = 11.5,
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).certify_forge_1620(
+        bot_name=bot_name,
+        strategy_archetype=strategy_archetype,
+        max_leverage=max_leverage,
+        has_one_leg_unwind_guard=has_one_leg_unwind_guard,
+        uses_jpy_margin_venue=uses_jpy_margin_venue,
+        has_0545_rollover_cutoff=has_0545_rollover_cutoff,
+        has_hip3_cash_hours_gate=has_hip3_cash_hours_gate,
+        has_oracle_1pct_clamp_guard=has_oracle_1pct_clamp_guard,
+        has_l1_rate_limit_governor=has_l1_rate_limit_governor,
+        has_l4_sniper_pretrade_canary=has_l4_sniper_pretrade_canary,
+        max_single_cycle_loss_pct=max_single_cycle_loss_pct,
+        partial_fill_min_notional_guard_usd=partial_fill_min_notional_guard_usd,
+        timestamp=timestamp,
+    )
+
+
+def audit_pnl_fx_doctor(
+    wallet_address: str = "",
+    base_fiat: str = "JPY",
+    start_usdc_balance: float = 1000.0,
+    start_fx_rate: float = 150.0,
+    end_fx_rate: float = 155.0,
+    gross_trading_pnl_usd: float = 0.0,
+    funding_pnl_usd: float = 0.0,
+    fees_paid_usd: float = 0.0,
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).audit_pnl_fx_doctor(
+        wallet_address=wallet_address,
+        base_fiat=base_fiat,
+        start_usdc_balance=start_usdc_balance,
+        start_fx_rate=start_fx_rate,
+        end_fx_rate=end_fx_rate,
+        gross_trading_pnl_usd=gross_trading_pnl_usd,
+        funding_pnl_usd=funding_pnl_usd,
+        fees_paid_usd=fees_paid_usd,
+        timestamp=timestamp,
+    )
+
+
+def check_pretrade_canary(
+    coin: str = "BTC",
+    side: str = "MAKER_BOTH",
+    order_type: str = "ALO_MAKER",
+    venue: str = "hl_only",
+    intended_edge_bps: float = 12.0,
+    notional_usd: float = 250.0,
+    *,
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    x402_payment_header: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        x402_payment_header=x402_payment_header,
+        transport=transport,
+    ).check_pretrade_canary(
+        coin=coin,
+        side=side,
+        order_type=order_type,
+        venue=venue,
+        intended_edge_bps=intended_edge_bps,
+        notional_usd=notional_usd,
+        timestamp=timestamp,
+    )

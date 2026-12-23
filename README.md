@@ -168,6 +168,65 @@ Keyless Web3 pre-trade health & gas checker (superior to BlockRun / Etherscan MC
 - **Arguments**:
   - `chain` (`string`) (default: `"ALL"`): Optional chain filter (ALL, base, arbitrum, ethereum, polygon, hyperevm).
 
+### `simulate_chronos_730ms_reality_backtest`
+Replay a bot execution profile through Tokyo-measured Hyperliquid 730ms L1 consensus RTT, L4 adverse selection, fee drag, and one-leg unwind physics vs zero-latency paper simulation. Pure descriptive engineering statistics; zero investment advice or trading signals.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `coin` (`string`) (default: `"BTC"`): Hyperliquid symbol (e.g. BTC, SOL, WLD, xyz:TSM).
+  - `execution_style` (`string`) (default: `"hl_alo_first"`): Execution architecture style.
+  - `nominal_target_edge_bps` (`number`) (default: `10.0`): Nominal gross edge per trade in bps (0.5-500).
+  - `stop_loss_bps` (`number`) (default: `35.0`): Stop-loss / unwind width in bps (5-500).
+  - `trade_notional_usd` (`number`) (default: `500.0`): Per-trade notional in USD (10-1000000).
+  - `assumed_paper_latency_ms` (`number`) (default: `0.0`): Latency assumed in the user's paper backtest in ms (0-2000).
+  - `trades_count` (`integer`) (default: `100`): Number of simulated trades (10-5000).
+
+### `certify_forge_1620_crash_test`
+Run a deterministic 6-vector adversarial crash-test certification (180 battles preview / 1,620 battles full 3-round VIP or 0.001 USDC x402) over declarative bot guard configuration and emit shrunk reproducers plus a SHA-256-short certification badge. Zero custody, zero code eval.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `bot_name` (`string`) (default: `"anonymous_hl_bot"`): Sanitized identifier for your bot (no secrets).
+  - `strategy_archetype` (`string`) (default: `"cross_venue_arb"`): Declarative strategy archetype.
+  - `max_leverage` (`number`) (default: `3.0`): Configured maximum leverage.
+  - `has_one_leg_unwind_guard` (`boolean`) (default: `true`): 
+  - `uses_jpy_margin_venue` (`boolean`) (default: `false`): 
+  - `has_0545_rollover_cutoff` (`boolean`) (default: `true`): 
+  - `has_hip3_cash_hours_gate` (`boolean`) (default: `true`): 
+  - `has_oracle_1pct_clamp_guard` (`boolean`) (default: `true`): 
+  - `has_l1_rate_limit_governor` (`boolean`) (default: `true`): 
+  - `has_l4_sniper_pretrade_canary` (`boolean`) (default: `false`): 
+  - `max_single_cycle_loss_pct` (`number`) (default: `1.5`): 
+  - `partial_fill_min_notional_guard_usd` (`number`) (default: `11.5`): 
+
+### `audit_pure_pnl_fx_illusion_and_sniper_damage`
+Separate pure trading PnL from USD/base-fiat FX vault drift, inspect optional Hyperliquid unifiedAccount perp+spot equity split (read-only), and count :58-:01 clock-boundary bleed across fills. Masks wallet addresses in outputs; zero custody, zero tax or investment advice.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `wallet_address` (`string`) (default: `""`): Optional public EVM wallet address (never a secret key).
+  - `base_fiat` (`string`) (default: `"JPY"`): 
+  - `start_usdc_balance` (`number`) (default: `1000.0`): 
+  - `end_usdc_balance` (`['number', 'null']`): 
+  - `start_fx_rate` (`number`) (default: `150.0`): 
+  - `end_fx_rate` (`number`) (default: `155.0`): 
+  - `gross_trading_pnl_usd` (`number`) (default: `0.0`): 
+  - `funding_pnl_usd` (`number`) (default: `0.0`): 
+  - `fees_paid_usd` (`number`) (default: `0.0`): 
+  - `fills` (`array`): Optional list of up to 200 fill objects.
+
+### `check_pretrade_canary_gatekeeper`
+Evaluate 8 deterministic pre-trade safety gates (L4 sniper tornado, USGS 0.1s seismic geofence, :00 clock stampede, JST 05:45 rollover/maint, HIP-3 cash/1% clamp, Polygon macro shock, 730ms L1 edge sufficiency, and min-notional dust) returning CLEAR_TO_SEND / WIDEN_OR_REDUCE / STAND_DOWN_DO_NOT_SEND. Zero investment advice or trading signals.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `coin` (`string`) (default: `"BTC"`): 
+  - `side` (`string`) (default: `"MAKER_BOTH"`): 
+  - `order_type` (`string`) (default: `"ALO_MAKER"`): 
+  - `venue` (`string`) (default: `"hl_only"`): 
+  - `intended_edge_bps` (`number`) (default: `12.0`): 
+  - `notional_usd` (`number`) (default: `250.0`): 
+
 ## Free Public JSON & Discovery Endpoints
 
 | Endpoint | Description |
@@ -176,13 +235,17 @@ Keyless Web3 pre-trade health & gas checker (superior to BlockRun / Etherscan MC
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | Open-Recipe HTML disclosing classification & toxic-flow formulas |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe` | Machine-readable Open-Recipe JSON (formulas, OOS benchmarks, VIP auth examples) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | Concise Markdown discovery index for autonomous AI agents |
-| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 13 MCP tools, Pachinko-vs-Structural matrix & 4-way engineer comparison |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 17 MCP tools, 13 Pro endpoints, 4 Shovel Storefronts & 4-way engineer comparison |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/.well-known/mcp.json` | Standard MCP discovery manifest and tool metadata |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/weather` | Live global crowding index + 15m-delayed 8-coin & top-3 burst summary (when monetized) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/technicals-318` | Keyless 318-coin server-side technicals & funding digest (unlimited drop-in) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/us-weather-energy` | Public NOAA/GFS live US weather alerts × `xyz:NATGAS` & `xyz:CL` energy impact digest |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/filings-macro-radar` | Public US SEC EDGAR Form 4/13D/13F + Japan FSA EDINET PDL 1.0 + US Federal Register radar |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/preflight-gas-congestion` | Public 5-chain EVM gas + Tokyo-measured HL L1 `730ms` & `:00` clock-burst pre-flight health check |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/chronos-reality-sim` | Public Chronos 730ms L1 RTT & ~40% leg-miss reality backtest vs 0ms paper illusion |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/forge-crash-test` | Public Forge 6-vector 1,620-battle adversarial crash test & `APEX-FORGE-1620-CERT` badge |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pnl-fx-doctor` | Public Pure-PnL vs FX-drift illusion doctor & `unifiedAccount` spot-USDC visibility X-Ray (zero custody) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pretrade-canary` | Public 0.1s pre-trade 8-gate safety canary |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/history` | Recent 60-minute HL Bot Crowding Index ring buffer |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/demand-pulse` | Anonymous aggregate query demand counts |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/health` | Edge service health and schema readiness |
@@ -194,20 +257,27 @@ Keyless Web3 pre-trade health & gas checker (superior to BlockRun / Etherscan MC
 12. **`get_us_jp_insider_filings_and_macro_register`** (`/api/v1/public/filings-macro-radar` | `/api/v1/pro/filings-macro-radar`): US SEC EDGAR Form 4/13D/13F + Japan FSA EDINET PDL 1.0 + US Federal Register unified radar at `0.001 USDC` (1/20th price vs Gloria AI / FMP MCP) / `0 USDC` VIP Pass.
 13. **`check_multichain_gas_and_l1_preflight_congestion`** (`/api/v1/public/preflight-gas-congestion` | `/api/v1/pro/preflight-gas-congestion`): 5-chain EVM gas + Tokyo-measured HL L1 `730ms` & `:00` clock-burst pre-flight health check vs BlockRun / Etherscan MCP.
 
+## Gold-Rush 4 Zero-Custody Developer Shovel Storefronts (Tools 14–17)
+
+14. **`simulate_chronos_730ms_reality_backtest`** (`/api/v1/public/chronos-reality-sim` | `/api/v1/pro/chronos-reality-sim`): **Chronos 730ms Sim** — contrasts naive 0ms paper backtests against empirical 730ms L1 RTT & ~40% single-leg-miss physics at `0.001 USDC` (`x402`) / `0 USDC` VIP Pass.
+15. **`certify_forge_1620_crash_test`** (`/api/v1/public/forge-crash-test` | `/api/v1/pro/forge-crash-test`): **Forge 1,620 Crash-Test** — 6-vector 1,620-battle adversarial bot stress-test issuing the `APEX-FORGE-1620-CERT` badge at `0.001 USDC` / `0 USDC` VIP Pass.
+16. **`audit_pure_pnl_fx_illusion_and_sniper_damage`** (`/api/v1/public/pnl-fx-doctor` | `/api/v1/pro/pnl-fx-doctor`): **Pure-PnL vs FX-Illusion Doctor** — separates USD/JPY drift illusions (`FX_DRIFT_ILLUSION_DETECTED`) and inspects `unifiedAccount` spot-USDC visibility (zero private keys, zero custody) at `0.001 USDC` / `0 USDC` VIP Pass.
+17. **`check_pretrade_canary_gatekeeper`** (`/api/v1/public/pretrade-canary` | `/api/v1/pro/pretrade-canary`): **0.1s Pre-Trade Canary** — deterministic 8-gate pre-trade safety check before order submission at `0.001 USDC` / `0 USDC` VIP Pass.
+
 ### Anti-Trap Policy
 
 - **Zero URL scraping resale**: Only licensed, zero-cost official open-data feeds and in-house L4 telemetry are served.
 - **Zero LLM token resale**: All indicators and digests are computed deterministically on the server (no wrapped third-party LLM markup).
 - **1-line `apex_sniper_warning` escort**: Every storefront response attaches a concise descriptive microstructure hazard escort line (`investment_advice: false`).
-- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: A single gasless EIP-191 signature (`resource:/api/v1/pro/*`) unlocks all 9 Pro endpoints (13 MCP tools) permanently at `0 USDC`.
+- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: A single gasless EIP-191 signature (`resource:/api/v1/pro/*`) unlocks all 13 Pro endpoints (17 MCP tools) permanently at `0 USDC`.
 
 ## Pro Realtime 35-Coin Access: `0 USDC` Referral VIP Pass OR `x402` Base Mainnet USDC
 
 For high-frequency agent pipelines that need the full **0s realtime 35-coin snapshot**, minute-level 1m/5m burst radar, 60-minute history, and anonymous AI query demand pulse:
 
-- **Endpoint**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/tokyo-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/polygon-macro-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/edinet-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/technicals-318` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/us-weather-energy` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/filings-macro-radar` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/preflight-gas-congestion`
-- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all cross-market realtime feeds and main-street zero-key superior storefronts (13 MCP tools & 9 Pro endpoints) forever.
-- **Option B — `x402` Pay-Per-Call**: `0.005 USDC` (`5000` atomic units) for core bundle (`0.001 USDC` micro-tier on the 4 main-street storefront Pro endpoints)
+- **Endpoint**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/tokyo-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/polygon-macro-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/edinet-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/technicals-318` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/us-weather-energy` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/filings-macro-radar` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/preflight-gas-congestion` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/chronos-reality-sim` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/forge-crash-test` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pnl-fx-doctor` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pretrade-canary`
+- **Option A — All-Access VIP Pass (`0.000 USDC` forever)**: Join Hyperliquid via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` HL `cumVlm`) and attach a **single** gasless EIP-191 `personal_sign` signature with wildcard `resource:/api/v1/pro/*` (or `resource:*`) in headers (`X-APEX-VIP-ADDRESS`, `X-APEX-VIP-TIMESTAMP`, `X-APEX-VIP-SIGNATURE` with `<65-byte-eip191-hex-signature>`, or packed Base64 JSON `X-APEX-VIP-PASS`). One referral code unlocks all cross-market realtime feeds, main-street zero-key superior storefronts, and 4 Gold-Rush Shovel Storefronts (17 MCP tools & 13 Pro endpoints) forever.
+- **Option B — `x402` Pay-Per-Call**: `0.005 USDC` (`5000` atomic units) for core bundle (`0.001 USDC` micro-tier on the 4 main-street storefront & 4 Gold-Rush Shovel Pro endpoints)
 - **Network**: Base Mainnet (`eip155:8453`)
 - **Asset (USDC)**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
 - **Recipient (`payTo`)**: Pending operator configuration

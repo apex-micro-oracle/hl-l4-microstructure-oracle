@@ -107,9 +107,21 @@ apex-hl-oracle demo-dry-run
 | 5 | **Clock, 05:45 JST, TSE T+2 15:15 JST & Year-End Tax Split Cutoffs** | `Block entries during maintenance, 05:45-06:10 JST rollover, T+2 15:15 JST record-date, and Dec 31 23:20-23:50 JST year-end tax split` |
 | 6 | **Idempotent Post-Only / Alo / Precompile Atomic Guard** | `Enforce Post-Only/Alo maker mode or atomic on-chain revert so partial/bad fills fail safely` |
 
+## 4 Zero-Custody Developer Shovel Storefronts (Gold-Rush)
+
+- **Pricing**: `0.001000 USDC` micro-x402 / `0.000000 USDC` `APEXORACLE` All-Access VIP Pass (**17 MCP tools & 13 Pro endpoints**).
+- **Zero Custody**: Read-only analytical diagnostics; zero private keys accepted.
+
+| Storefront | Title | MCP Tool | Public / Pro Endpoints | Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| `chronos_reality_sim` | **Chronos 730ms Reality Backtest Simulator** | `simulate_chronos_730ms_reality_backtest` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/chronos-reality-sim` / `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/chronos-reality-sim` | 730ms L1 RTT & ~40% leg-miss reality backtest vs 0ms paper illusion. |
+| `forge_crash_test` | **Forge 1,620-Battle Adversarial Crash-Test Certifier** | `certify_forge_1620_crash_test` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/forge-crash-test` / `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/forge-crash-test` | 6-vector 1,620-battle adversarial crash test & APEX-FORGE-1620-CERT badge. |
+| `pnl_fx_doctor` | **Pure-PnL vs FX-Drift Illusion Doctor** | `audit_pure_pnl_fx_illusion_and_sniper_damage` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pnl-fx-doctor` / `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pnl-fx-doctor` | Pure trading PnL vs FX drift illusion (FX_DRIFT_ILLUSION_DETECTED) & unifiedAccount spot-USDC visibility X-Ray (zero private keys). |
+| `pretrade_canary` | **0.1s Pre-Trade 8-Gate Safety Canary** | `check_pretrade_canary_gatekeeper` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pretrade-canary` / `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/pretrade-canary` | 0.1s pre-trade 8-gate safety canary. |
+
 ## Live-Brain Pre-Trade Nerve (0 USDC All-Access VIP Pass)
 
-- All strategy recipes & math are 100% open MIT code; live pre-trade toxic-flow, clock-stampede, macro-shock, and EDINET/Tokyo weather gating calls the APEX Headless Oracle in 1 line (Free 15m / 0 USDC APEXORACLE All-Access VIP Pass / 0.005 USDC x402).
+- All strategy recipes & math are 100% open MIT code; live pre-trade toxic-flow, clock-stampede, macro-shock, EDINET/Tokyo weather gating, and the 4 Gold-Rush Shovel Storefronts call the APEX Headless Oracle in 1 line (17 MCP tools & 13 Pro endpoints; Free 15m / 0.000000 USDC APEXORACLE All-Access VIP Pass / 0.001000 USDC micro-x402).
 - Official Hyperliquid Referral Link: https://app.hyperliquid.xyz/join/APEXORACLE (code `APEXORACLE`, 4% fee discount on first $25M volume, min `$100` `cumVlm`).
 - Use `APEX_VIP_SIGNING_KEY` in environment configuration (never commit signing keys to source control).
 

@@ -31,12 +31,16 @@ Use this read-only telemetry skill when analyzing Hyperliquid market microstruct
 11. **`get_us_live_weather_alerts_and_energy_impact`**: NOAA/GFS live US weather alerts × `xyz:NATGAS` & `xyz:CL` impact at `0.001 USDC` / VIP `0 USDC` vs `stormstation247` (`/api/v1/public/us-weather-energy` & `/api/v1/pro/us-weather-energy`; `investment_advice: false`).
 12. **`get_us_jp_insider_filings_and_macro_register`**: US SEC EDGAR Form 4/13D/13F + Japan FSA EDINET PDL 1.0 + US Federal Register at `0.001 USDC` (1/20th price vs Gloria AI / FMP MCP) / VIP `0 USDC` (`/api/v1/public/filings-macro-radar` & `/api/v1/pro/filings-macro-radar`; `investment_advice: false`).
 13. **`check_multichain_gas_and_l1_preflight_congestion`**: 5-chain EVM gas + Tokyo-measured HL L1 `730ms` & `:00` clock-burst pre-flight health check vs BlockRun / Etherscan MCP (`/api/v1/public/preflight-gas-congestion` & `/api/v1/pro/preflight-gas-congestion`; `investment_advice: false`).
+14. **`simulate_chronos_730ms_reality_backtest`**: **Chronos 730ms Sim** — 730ms L1 RTT & ~40% single-leg-miss reality backtest vs 0ms paper illusion (`/api/v1/public/chronos-reality-sim` & `/api/v1/pro/chronos-reality-sim`; `investment_advice: false`).
+15. **`certify_forge_1620_crash_test`**: **Forge 1,620 Crash-Test** — 6-vector 1,620-battle adversarial crash test & `APEX-FORGE-1620-CERT` badge (`/api/v1/public/forge-crash-test` & `/api/v1/pro/forge-crash-test`; `investment_advice: false`).
+16. **`audit_pure_pnl_fx_illusion_and_sniper_damage`**: **Pure-PnL vs FX-Illusion Doctor** — pure trading PnL vs FX drift illusion (`FX_DRIFT_ILLUSION_DETECTED`) & `unifiedAccount` spot-USDC visibility X-Ray, zero private keys (`/api/v1/public/pnl-fx-doctor` & `/api/v1/pro/pnl-fx-doctor`; `investment_advice: false`).
+17. **`check_pretrade_canary_gatekeeper`**: **0.1s Pre-Trade Canary** — deterministic 8-gate safety canary before order placement (`/api/v1/public/pretrade-canary` & `/api/v1/pro/pretrade-canary`; `investment_advice: false`).
 
-### Anti-Trap Policy (Tools 10–13)
+### Anti-Trap Policy (Tools 10–17)
 
 - **Zero URL scraping resale** and **zero LLM token resale**: Only official zero-cost open-data feeds and deterministic server-side metrics.
 - **1-line `apex_sniper_warning` escort**: Concise microstructure hazard escort attached to every storefront payload.
-- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: Single gasless EIP-191 signature (`resource:/api/v1/pro/*`) via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`) unlocks all 9 Pro endpoints (13 MCP tools).
+- **`APEXORACLE` `0 USDC` All-Access VIP Pass**: Single gasless EIP-191 signature (`resource:/api/v1/pro/*`) via `https://app.hyperliquid.xyz/join/APEXORACLE` (code `APEXORACLE`) unlocks all 13 Pro endpoints (17 MCP tools).
 
 ## Mandatory Pre-Execution Hazard Guard for Hyperliquid Bot Generation
 
