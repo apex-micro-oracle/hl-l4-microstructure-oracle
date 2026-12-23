@@ -1,4 +1,4 @@
-# APEX Hyperliquid 4-Market Microstructure, Arbitrage & Trading Bot Oracle
+# APEX 4-Market Structural Quant, GAIA 9-Domain, 4 Shovels, COMMONS & 21 MCP Oracle
 
 > Zero-auth, read-only remote MCP server & `/llms.txt` market microstructure weather oracle for Hyperliquid.
 
@@ -9,6 +9,9 @@
 - **Agent Index (`llms.txt` / `llms-full.txt`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt`
 - **Open-Recipe Spec (HTML / JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe`
 - **Open-Blueprint 4-Market Spec (HTML / JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint` | `OPEN_BLUEPRINT_4MARKET.md`
+- **API Error-String Reverse-Lookup Dictionary (6 Traps, EN/JA)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary` | `ERROR_STRING_DICTIONARY.md`
+- **GAIA 9-Domain x 318-Coin Matrix (2,853 pairs)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix` | **4 Shovel Storefronts** | **APEX-COMMONS & Contributor Guild** (`21 MCP tools`)
+- **Zero-Friction Python `urllib` UA Note**: Cloudflare `*.workers.dev` blocks bare `Python-urllib/*` with HTTP 403 `error code: 1010`; pass `headers={"User-Agent": "apex-hl-oracle/1.2"}` or read bare-`urllib`-compatible static GitHub Raw mirrors: `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms.txt` | `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/ERROR_STRING_DICTIONARY.md`
 - **Zero-Dependency `pip` SDK**: `pip install apex-hl-oracle` (v`1.2.0`, MIT / AS-IS / dry-run default)
 - **Coding-AI Kits**: `SKILL.md` | `.cursorrules` | `integrations/apex_oracle_agentkit_eliza.ts` | `integrations/apex_oracle_client.py`
 - **Repository**: `https://github.com/apex-micro-oracle/hl-l4-microstructure-oracle`
@@ -268,7 +271,9 @@ Inspect a specific APEX Contributor Guild capsule (`capsule_id`) including its G
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/` | GEO-optimized HTML5 benchmark landing page with Schema.org JSON-LD (`Dataset` & `WebAPI`) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-recipe` | Open-Recipe HTML disclosing classification & toxic-flow formulas |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe` | Machine-readable Open-Recipe JSON (formulas, OOS benchmarks, VIP auth examples) |
-| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | Concise Markdown discovery index for autonomous AI agents |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | API Error-String Reverse-Lookup Monopoly Dictionary (6 real-battle traps, EN/JA, `FAQPage` JSON-LD) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary` | Filterable Error Dictionary JSON (`?q=` / `?code=` for `unifiedAccount`, `100000`, `ERR-5003`, `ToSTNeT-3`, `T+2`, `1010`) |
+| `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | Concise Markdown discovery index for autonomous AI agents (also mirrored at GitHub Raw `llms.txt`) |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | Full single-fetch whitepaper: 21 MCP tools, 13 Pro endpoints, 4 Shovel Storefronts, APEX-COMMONS, Contributor Guild & 4-way engineer comparison |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/.well-known/mcp.json` | Standard MCP discovery manifest and tool metadata |
 | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/weather` | Live global crowding index + 15m-delayed 8-coin & top-3 burst summary (when monetized) |

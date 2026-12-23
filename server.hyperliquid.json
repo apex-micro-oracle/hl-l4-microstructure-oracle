@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.apex-micro-oracle/hyperliquid-crypto-trading-bot-microstructure-arbitrage-edinet-prediction-market-adverse-selection",
-  "title": "APEX Hyperliquid 4-Market Microstructure, Arbitrage & Trading Bot Oracle",
-  "description": "HL 318-coin data, L4, 730ms sim, 1620 cert, PnL doctor, Guild & 21 MCP tools (0 USDC VIP).",
+  "title": "APEX 4-Market Structural Quant, GAIA 9-Domain, 4 Shovels, COMMONS & 21 MCP Oracle",
+  "description": "4-market HL 318 L4, GAIA 2853 pairs, 4 shovels, error dict, COMMONS & 21 MCP tools (0 USDC VIP).",
   "version": "1.2.0",
   "websiteUrl": "https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt",
   "repository": {

@@ -1,7 +1,9 @@
 # Hyperliquid Microstructure & Execution Safety Rules (APEX Oracle)
 
-- Remote Read-Only MCP Server: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp`
+- Remote Read-Only MCP Server: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp` (21 MCP tools: GAIA 9-domain 2,853 pairs, 4 Shovels, APEX-COMMONS & Guild)
 - Discovery & Open-Recipe: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe`
+- API Error-String Reverse-Lookup Dictionary (6 Traps, EN/JA): `https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary` | `ERROR_STRING_DICTIONARY.md`
+- Python `urllib` UA Note: pass `headers={"User-Agent": "apex-hl-oracle/1.2"}` against `*.workers.dev` (avoids Cloudflare `error code: 1010`), or fetch bare-`urllib`-safe mirror `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms.txt`.
 - 0s Realtime Bundle (`0 USDC` VIP Pass or `0.005 USDC` `x402` v1/v2 Bazaar): `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/realtime-bundle`
 
 ## Empirical Execution Physics Guardrails

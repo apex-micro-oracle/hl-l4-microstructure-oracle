@@ -35,7 +35,8 @@ apex-hl-oracle blueprint
 apex-hl-oracle demo-dry-run
 ```
 
-- Remote MCP (`streamable-http`): `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp` (8 tools; free `diagnose_adverse_fill_and_latency_window` autopsy)
+- Remote MCP (`streamable-http`): `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp` (**21 MCP tools**; GAIA 9-domain 2,853 pairs, 4 Shovel Storefronts, APEX-COMMONS & Guild, free `diagnose_adverse_fill_and_latency_window` autopsy)
+- API Error-String Reverse-Lookup Dictionary (6 Traps, EN/JA): `https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary`
 - Open-Blueprint HTML / JSON: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint`
 - Optional 0 USDC All-Access VIP Pass (+4% HL fee discount): https://app.hyperliquid.xyz/join/APEXORACLE (code `APEXORACLE`)
 

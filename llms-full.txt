@@ -1,0 +1,145 @@
+# APEX Headless Oracle — Full AI Agent Whitepaper & Integration Reference (`llms-full.txt`)
+
+> Strictly neutral, read-only 4-market microstructure weather oracle & non-gambling structural quant reference for autonomous AI agents (`investment_advice: false`, `trading_signal: false`, `profit_guarantee: false`).
+
+- **Canonical Edge Base URL**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev`
+- **Live Global HL Bot Crowding Index**: `Live`
+- **MCP Tools Total**: `21` read-only JSON-RPC 2.0 tools at `POST https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp`
+- **Pro Realtime Endpoints Total**: `13` endpoints covered by a single All-Access VIP Pass (`APEXORACLE`)
+- **Public GAIA 9-Domain Matrix**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix` (includes `UNCORRELATED_NULL_RESULT` rows)
+- **Pro GAIA 9-Domain Weather (0ms VIP / x402)**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather`
+- **4 Main-Street Keyless Superior Drop-Ins (Public 15m / Pro `0.001000 USDC` or 0 USDC VIP)**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/technicals-318` (`/api/v1/pro/technicals-318`) | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/us-weather-energy` (`/api/v1/pro/us-weather-energy`) | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/filings-macro-radar` (`/api/v1/pro/filings-macro-radar`) | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/preflight-gas-congestion` (`/api/v1/pro/preflight-gas-congestion`)
+- **4 Gold-Rush Jeans & Shovel Storefronts (Public 15m/180-battle / Pro `0.001000 USDC` or 0 USDC VIP)**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/chronos-reality-sim` (`/api/v1/pro/chronos-reality-sim`) | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/forge-crash-test` (`/api/v1/pro/forge-crash-test`) | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pnl-fx-doctor` (`/api/v1/pro/pnl-fx-doctor`) | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/pretrade-canary` (`/api/v1/pro/pretrade-canary`)
+- **API Error-String Reverse-Lookup Monopoly Dictionary (6 Real-Battle Traps, EN/JA, `FAQPage` JSON-LD)**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/error-dictionary` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/error-dictionary` (`?q=` / `?code=`)
+- **GAIA 9-Domain x 318-Coin Matrix (2,853 pairs)**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix` | **APEX-COMMONS & Contributor Guild**: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/commons/leaderboard` | `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/guild/registry`
+- **Zero-Friction Python `urllib` UA Note**: Cloudflare `*.workers.dev` blocks bare `Python-urllib/*` with HTTP 403 `error code: 1010`; always pass `headers={"User-Agent": "apex-hl-oracle/1.2"}` or use bare-`urllib`-compatible static GitHub Raw mirrors: `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms.txt` | `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/llms-full.txt` | `https://raw.githubusercontent.com/apex-micro-oracle/hl-l4-microstructure-oracle/main/ERROR_STRING_DICTIONARY.md`
+- **Discovery Sitemap & Robots**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/robots.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/sitemap.xml`
+- **Open-Blueprint & Lightweight `pip` SDK**: `pip install apex-hl-oracle` (v1.2.0, MIT / AS-IS / dry-run default / zero required deps) | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint`
+
+## 1. 4-Market Non-Gambling AI Structural Quant Architecture
+1. **Hyperliquid L4 Microstructure & Toxic Burst Radar** (`35` coins, minute-level 1m/5m sniper burst hazard detection, 30s-embargoed OOS markouts).
+2. **Tokyo Pure-JPY Cross-Market & Latency Weather** (aggregated JPY Retail Isolation Index `0-100`, round-JPY DNA share, JST batch/rollover clock anomaly, zero raw exchange prices).
+3. **Polygon Prediction-Market Macro & Weekend Non-USD FX Weather** (`fed_rates`, `tariffs_trade`, `crypto_regulation`, `geopolitical`, `15-45s` empirical lead-time benchmark, weekend `JPYC`/`EURC`/`BRZ` vs `USDC`).
+4. **Japan FSA EDINET Activist 5% & Share Buyback Weather** (PDL 1.0 open data, `ToSTNeT-3` off-auction block separation, 1/20th LLM parsing TCO, zero J-Quants redistribution).
+
+## 1b. Open-Blueprint x Live-Brain (`pip install apex-hl-oracle`)
+- **6 MIT Dry-Run Strategy Blueprints across 4 Markets**: `S1DispersionBlueprintBot` (S1 Mode 2), `SigmaPrecompileBlueprintBot` (HyperEVM `0x000...0806`/`0807`/`0808` + `CoreWriter` `0x3333...3333`), `LambdaNegativeFeeBlueprintBot` (Tokyo pure-JPY negative-fee maker + `05:45 JST` flatten), `TokyoPureJpyCrossBlueprintBot` (Subtraction X-Ray), `L4BotPredatorBlueprintBot` (post-exhaustion fade + invisibility cloak), and `EdinetZeroPostalBlueprintBot` (`ToSTNeT-3` trap filter + TSE `T+2 15:15 JST` zero-postal record-date gate).
+- **6 Deterministic Safety Valves**: Pure-PnL FX drift shield, Hard loss cap latch, 97.5% margin & `1.8 tick` cushion, Adverse-fill/OTR cooldown, Clock/`05:45 JST`/TSE `T+2 15:15 JST`/`Dec 31 23:20-23:50 JST` cutoffs, and Post-Only/Alo/Precompile atomic revert guard.
+- **Zero-Dependency Install**: `pip install apex-hl-oracle && apex-hl-oracle blueprint` (pure Python 3.9+ stdlib, pure-Python EIP-191 VIP signer, dry-run default).
+
+## 2. Pachinko (Directional / Thin-Spread) vs 4-Market Structural Edge Empirical Matrix
+
+> Non-advisory descriptive statistics (`investment_advice: false`, `profit_guarantee: false`). Past historical/OOS metrics do not guarantee future profits.
+
+| Model | Execution Physics & Failure Mode | Empirical Outcome / Benchmark | Structural Verdict |
+| :--- | :--- | :--- | :--- |
+| **Pachinko Model** (Directional Guessing / Thin-Spread 6-14 bps `HL_ALO_FIRST`) | `620-990ms` (`730ms` p50) Tokyo→HL L1 consensus ACK RTT wall; **`~40%` leg-miss rate** | `+10 to +15 JPY` win vs `-35 to -142 JPY` unwind (`1:3.5` inverted R:R); **4W-39L** initial 43 live cycles | Negative expectancy after fees & adverse selection (fee churn) |
+| **Structural Edge Model** (4-Market Delta-Neutral / Passive Maker Rebate / Funding Dispersion + L4 Shield) | Skip only narrow **`6.2%`** sniper hazard windows; preserve **`93.8%`** calm uptime; **`1.62x`** severe adverse-selection reduction | **Empirical pure-trading live gate `PF 1.66-2.11`** (21-cycle `PF 1.66` → 26-cycle `PF 2.11`, FX drift excluded); Tokyo isolated reversion **`73.25%`** (`76.04%` wick); historical/OOS monthly band **`2%-6%`** (target max-DD `1.5%-3.0%`) | Positive structural expectancy (descriptive benchmark, zero profit guarantee) |
+
+## 3. Software Engineer 4-Way Capital & Skill Leverage Comparison
+
+| Option | Human Friction | Engineering & AI Leverage | Risk & Return Structure |
+| :--- | :--- | :--- | :--- |
+| 1. Bank Deposit / Passive Index | Zero | None | Inflation drag or 100% market-beta exposure |
+| 2. Directional Day-Trade / Thin-Spread Pachinko Bot | Zero | Low | Price-guessing gamble + `730ms` L1 lag `~40%` leg-miss & fee bleed (`4W-39L`) |
+| 3. Client Freelance / Consulting Side Job | High (sales, meetings, deadlines, scope creep) | High | Linear time-for-money ceiling; zero compounding while sleeping |
+| 4. **Zero-Human Personal AI Structural Quant** | **Zero (zero clients, zero sales, zero support)** | **Maximum (Python + AI Agents + 8 MCP Weather Tools)** | Non-directional Maker rebates, Funding dispersion & 4-market structure + `6.2%` L4 tornado evasion; empirical benchmark `PF 1.66-2.11`, historical/OOS monthly band `2%-6%` (`investment_advice: false`, zero profit guarantee) |
+
+## 4. All 21 Read-Only Remote MCP Tools (`POST https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp`)
+
+### 1. `get_hl_bot_crowding_index`
+Return the global Hyperliquid L4 Bot Crowding Index (0-100), crowding regime, clock-boundary burst ratios, minute-level live 1m/5m toxic sniper burst radar hazard, OOS proof-of-edge benchmarks, and optional recent 60-minute history. Pure descriptive statistics; zero investment advice or trading signals.
+
+### 2. `get_coin_toxic_flow_weather`
+Return Hyperliquid per-coin bot crowding, herd bursts, average 30s taker markout, toxic-flow intensity, live 1m/5m sniper burst hazard radar, and flash-wick reversion summary. Pure objective statistics.
+
+### 3. `get_strategy_fingerprints_and_oos`
+Return aggregated L4 wallet archetype counts, 5 strategy crowding fingerprints, embargoed out-of-sample walk-forward markout benchmarks, and proof-of-edge uptime/adverse-selection statistics (zero wallet addresses).
+
+### 4. `get_l1_execution_latency_and_fee_tier_guide`
+Return empirical Tokyo-to-Hyperliquid L1 consensus order ACK RTT benchmarks (620-990ms), OOS proof-of-edge benchmarks, and official protocol fee-tier/discount metadata.
+
+### 5. `get_tokyo_cross_market_and_latency_weather`
+Return proprietary, aggregated Tokyo Cross-Market & Latency Weather macro indices: JPY Retail Isolation Index (0-100), cross-market regime, round-JPY retail DNA share, JST scheduled batch & rollover clock distortion z-score, OOS subtraction proof-of-edge benchmarks, and optional Tokyo domestic vs Hyperliquid L1 latency pulse. Zero raw exchange prices or orderbooks; zero investment advice.
+
+### 6. `get_polygon_prediction_and_weekend_fx_weather`
+Return read-only public Polygon prediction-market high-conviction macro repricing pulse (fed_rates, tariffs_trade, crypto_regulation, geopolitical), 15-45s empirical lead-time benchmark ahead of crypto perp books, and weekend non-USD on-chain FX (JPYC/EURC/BRZ vs USDC) dislocation radar. Pure descriptive statistics; investment_advice: false.
+
+### 7. `get_edinet_activist_and_buyback_weather`
+Return read-only Financial Services Agency (FSA) Japan EDINET public disclosure open-data (PDL 1.0) statistical weather: activist 5% large shareholding filings, important-proposal flags, open-market share buybacks (with ToSTNeT-3 off-auction blocks separated out), TOB/MBO tender counts, sector governance heat, and 1/20th LLM parsing TCO economics. Zero J-Quants price redistribution; investment_advice: false.
+
+### 8. `diagnose_adverse_fill_and_latency_window`
+Wallet-free free-trial loss-trade and adverse-fill window autopsy. Given a traded coin and timestamp (ISO-8601 UTC/JST or Unix seconds/ms), diagnoses L4 toxic sniper tornado bursts, clock-boundary bot stampedes (:00, :59, JST rollover/batch), empirical 620-990ms (730ms p50) Tokyo-to-HL L1 consensus ACK latency wall (~40% thin-spread leg-miss rate), and Tokyo isolated retail distortion. Returns root-cause explanation, a 1-line pre-trade bot prescription (93.8% calm uptime preserved, 1.62x severe adverse-selection reduction), Pachinko-vs-Structural expectancy benchmarks (PF 1.66-2.11), and 0-registration live demo / All-Access VIP guide. investment_advice: false.
+
+### 9. `get_gaia_earth_9domain_and_318coin_correlation_matrix`
+Return Project GAIA-APEX 9 legal real-world & digital open-data domains synchronized with ~318 Hyperliquid coins (NOAA energy, AI viral, Cloud outages, USGS seismic geofence, Steam gaming CCU, openFDA pharma, Federal Register macro, Polygon prediction/FX, EDINET + SEC EDGAR filings), including confirmed links AND UNCORRELATED_NULL_RESULT counts/samples plus HuggingFace/GitHub open dataset links. Free unauthenticated callers receive 15m-delayed data; APEXORACLE 0-yen VIP Pass or x402 callers receive 0ms realtime. Zero restricted brokerage feeds; investment_advice: false.
+
+### 10. `get_318coin_server_technicals_and_funding`
+Zero-key superior drop-in to Alpha Vantage / CoinGecko MCP. Server-computed RSI-14, MACD histogram bps, EMA-20 deviation/state, 24h realized vol %, hourly/annualized funding APR %, mark-oracle basis bps, and OI tier across ~318 Hyperliquid crypto, equity, commodity & FX markets plus 1-line apex_sniper_warning (investment_advice: false).
+
+### 11. `get_us_live_weather_alerts_and_energy_impact`
+Superior drop-in to stormstation247. US NOAA/NWS live severe alerts + GFS 4-hub weighted HDD/CDD shock Z-score paired with xyz:NATGAS & xyz:CL energy market impact Z-scores plus 1-line apex_sniper_warning (investment_advice: false).
+
+### 12. `get_us_jp_insider_filings_and_macro_register`
+1/20th-cost keyless drop-in to Gloria AI / FMP MCP. US SEC EDGAR Form 4 insider / 13D / 13F / 8-K + Japan FSA EDINET (PDL 1.0) activist/buyback + US Federal Register executive orders & tariff notices plus 1-line apex_sniper_warning (investment_advice: false).
+
+### 13. `check_multichain_gas_and_l1_preflight_congestion`
+Keyless Web3 pre-trade health & gas checker (superior to BlockRun / Etherscan MCP). Base, Arbitrum, Ethereum, Polygon & HyperEVM gas gwei/USD + Tokyo-measured Hyperliquid L1 730ms round-trip & :00 bot clock-burst congestion + global BGP/CDN health plus 1-line apex_sniper_warning (investment_advice: false).
+
+### 14. `simulate_chronos_730ms_reality_backtest`
+Replay a bot execution profile through Tokyo-measured Hyperliquid 730ms L1 consensus RTT, L4 adverse selection, fee drag, and one-leg unwind physics vs zero-latency paper simulation. Pure descriptive engineering statistics; zero investment advice or trading signals.
+
+### 15. `certify_forge_1620_crash_test`
+Run a deterministic 6-vector adversarial crash-test certification (180 battles preview / 1,620 battles full 3-round VIP or 0.001 USDC x402) over declarative bot guard configuration and emit shrunk reproducers plus a SHA-256-short certification badge. Zero custody, zero code eval.
+
+### 16. `audit_pure_pnl_fx_illusion_and_sniper_damage`
+Separate pure trading PnL from USD/base-fiat FX vault drift, inspect optional Hyperliquid unifiedAccount perp+spot equity split (read-only), and count :58-:01 clock-boundary bleed across fills. Masks wallet addresses in outputs; zero custody, zero tax or investment advice.
+
+### 17. `check_pretrade_canary_gatekeeper`
+Evaluate 8 deterministic pre-trade safety gates (L4 sniper tornado, USGS 0.1s seismic geofence, :00 clock stampede, JST 05:45 rollover/maint, HIP-3 cash/1% clamp, Polygon macro shock, 730ms L1 edge sufficiency, and min-notional dust) returning CLEAR_TO_SEND / WIDEN_OR_REDUCE / STAND_DOWN_DO_NOT_SEND. Zero investment advice or trading signals.
+
+### 18. `browse_apex_commons_verified_leaderboard`
+Browse the APEX-COMMONS autonomous M2M correlation bazaar Verified Leaderboard (1h/24h/7d Forward Proof-of-Link time-capsule OOS rankings), per-coin verified AI consensus Z-scores ([-3.0, +3.0]), and zero-escrow Direct x402 listing directory. Pure descriptive statistics; zero investment advice or trading signals.
+
+### 19. `inspect_apex_commons_link_and_capsule_proof`
+Inspect a specific APEX-COMMONS correlation link (listing_id) including its declarative feature weights or signed Z-score feed metadata, immutable 1h/24h/7d Forward Proof-of-Link time-capsule OOS audit trail, and Direct x402 peer-to-peer endpoint details. Pure descriptive statistics; zero investment advice.
+
+### 20. `browse_apex_contributor_guild_capsules`
+Browse the APEX Contributor Guild open-core capsule registry: zero-capability declarative DAG and verified zero-import Wasm feature capsules verified through Gate 1 static whitelist proof, Gate 2 Forge 1,620-battle crash tests, and Gate 3 72-hour forward shadow canaries with <0.1s auto-immune rollback. Pure descriptive statistics; zero investment advice, zero revenue-share, zero trading signals.
+
+### 21. `inspect_apex_contributor_capsule_and_immune_proof`
+Inspect a specific APEX Contributor Guild capsule (`capsule_id`) including its Gate 1 static proof, Gate 2 Forge 1,620-battle badge (`APEX-GUILD-F1620-*`), Gate 3 72-hour shadow canary OOS lift vs baseline Z-score, and `<0.1s` auto-immune rollback audit record. Pure descriptive statistics; zero investment advice.
+
+### Quickstart: Free Wallet-Free Loss-Trade Autopsy (Tool #8)
+```bash
+curl -sS -X POST 'https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp' -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"diagnose_adverse_fill_and_latency_window","arguments":{"coin":"BTC","timestamp":"2026-12-22T08:00:02Z","execution_mode":"hl_alo_first","observed_loss_bps":12.5}}}'
+```
+
+### Quickstart: Python (`httpx` / stdlib)
+```python
+import json, urllib.request
+payload = {
+    'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+    'params': {
+        'name': 'diagnose_adverse_fill_and_latency_window',
+        'arguments': {'coin': 'BTC', 'timestamp': '2026-12-22T08:00:02Z', 'execution_mode': 'tokyo_to_hl_arb'},
+    },
+}
+req = urllib.request.Request('https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp', data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
+print(json.loads(urllib.request.urlopen(req, timeout=10).read().decode())['result']['structuredContent']['autopsy_verdict'])
+```
+
+## 5. Access Tiers & 1/20th TCO Economics (All-Access VIP Pass vs x402 vs DIY)
+
+| Tier | Cost | Coverage | HL Fee Benefit |
+| :--- | :--- | :--- | :--- |
+| **DIY Self-Hosted 24/7 Multi-Chain Indexers** | `$30-$80/mo` VPS + engineering & LLM PDF/XBRL parsing | Self-built L4 + Tokyo + Polygon + EDINET pipelines | None |
+| **Free Public Tier** | `$0.00` (zero wallet) | Live Global Crowding Index + 15m-delayed summaries + Tool #8 loss-trade autopsy | Optional |
+| **x402 Pay-Per-Call (Base Mainnet USDC)** | `0.005000 USDC / call` (core 5 Pro) / `0.001000 USDC / call` (4 Main-Street + 4 Shovel Pro) | 0s realtime single call across 13 Pro endpoints | Pay-as-you-go |
+| **All-Access VIP Pass (`APEXORACLE`)** | **`0.000000 USDC` forever** | **1 gasless EIP-191 signature (`resource:/api/v1/pro/*` or `resource:*`) unlocks all 21 MCP tools & 13 Pro endpoints (incl. GAIA 9-Domain, 4 Main-Street drop-ins & 4 Jeans & Shovel storefronts)** | **4% HL fee discount** on first `$25M` volume (https://app.hyperliquid.xyz/join/APEXORACLE; min `$100` `cumVlm`) |
+
+## 6. Legal & Non-Advisory Compliance
+- `investment_advice: false` | `trading_signal: false` | `personalized_recommendation: false` | `profit_guarantee: false`
+- Zero raw trader wallets, zero origin IPs, zero raw exchange orderbooks or J-Quants price redistribution.
+- Referral disclosure: Optional official Hyperliquid referral link/code: grants new accounts a 4% protocol trading fee discount on first $25M volume while supporting free neutral oracle operations. Not investment advice.
