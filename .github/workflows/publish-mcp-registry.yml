@@ -1,0 +1,106 @@
+name: Publish to Official MCP Registry (github-oidc)
+
+on:
+  push:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-mcp-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" -o mcp-publisher.tar.gz
+          tar -xzf mcp-publisher.tar.gz mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher login github-oidc
+
+      - name: Validate and publish server manifests idempotently
+        run: |
+          set -euo pipefail
+          for spec in "primary:server.json" "semantic:server.hyperliquid.json"; do
+            label="${spec%%:*}"
+            manifest="${spec#*:}"
+            stage_dir="/tmp/mcp_stage_${label}"
+            rm -rf "${stage_dir}"
+            mkdir -p "${stage_dir}"
+            action="$(python3 - "${manifest}" "${stage_dir}/server.json" <<'PY'
+          import json
+          import sys
+          import urllib.parse
+          import urllib.request
+
+          src_path, dst_path = sys.argv[1], sys.argv[2]
+          with open(src_path, "r", encoding="utf-8") as fh:
+              manifest = json.load(fh)
+
+          name = str(manifest["name"])
+          target_desc = str(manifest.get("description") or "")
+          target_ver = str(manifest.get("version") or "1.2.0")
+          slug = name.split("/", 1)[-1]
+          url = (
+              "https://registry.modelcontextprotocol.io/v0/servers?search="
+              + urllib.parse.quote_plus(slug)
+              + "&limit=100"
+          )
+          req = urllib.request.Request(url, headers={"User-Agent": "apex-hl-oracle-ci/1.2"})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+
+          existing = []
+          for entry in (data.get("servers") or []):
+              if not isinstance(entry, dict):
+                  continue
+              srv = entry.get("server") if isinstance(entry.get("server"), dict) else entry
+              if str(srv.get("name") or "") != name:
+                  continue
+              meta = entry.get("_meta") if isinstance(entry.get("_meta"), dict) else {}
+              off = meta.get("io.modelcontextprotocol.registry/official") if isinstance(meta.get("io.modelcontextprotocol.registry/official"), dict) else {}
+              existing.append({
+                  "version": str(srv.get("version") or ""),
+                  "description": str(srv.get("description") or ""),
+                  "is_latest": bool(off.get("isLatest")),
+              })
+
+          existing_versions = {e["version"] for e in existing if e["version"]}
+          latest = next((e for e in existing if e["is_latest"]), None)
+          if latest is None and existing:
+              latest = existing[-1]
+          if latest is not None and latest["description"] == target_desc:
+              print("SKIP")
+              raise SystemExit(0)
+
+          if target_ver in existing_versions:
+              parts = target_ver.split(".")
+              major = parts[0] if len(parts) > 0 and parts[0].isdigit() else "1"
+              minor = parts[1] if len(parts) > 1 and parts[1].isdigit() else "2"
+              patch = 1
+              while f"{major}.{minor}.{patch}" in existing_versions:
+                  patch += 1
+              manifest["version"] = f"{major}.{minor}.{patch}"
+
+          with open(dst_path, "w", encoding="utf-8") as fh:
+              json.dump(manifest, fh, indent=2, ensure_ascii=False)
+              fh.write("\n")
+          print("PUBLISH")
+          PY
+            )"
+            if [ "${action}" = "SKIP" ]; then
+              echo "Skipping ${manifest}: latest published description already matches."
+              continue
+            fi
+            (
+              cd "${stage_dir}"
+              "${GITHUB_WORKSPACE}/mcp-publisher" validate server.json
+              "${GITHUB_WORKSPACE}/mcp-publisher" publish
+            )
+          done
