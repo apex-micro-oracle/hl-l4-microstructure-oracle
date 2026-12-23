@@ -43,3 +43,15 @@ apex-hl-oracle demo-dry-run
 
 - Source attribution (Market 4): Japan Financial Services Agency EDINET Public Disclosure Open Data (PDL 1.0). Zero J-Quants price redistribution.
 - `license: mit` | `warranty: AS-IS` | `investment_advice: false` | `profit_guarantee: false`
+
+## GAIA-APEX 9-Domain × 318-Coin Open Correlation Matrix
+
+4. `gaia_9domain_x_318coin_correlation_matrix.csv` (`domain_id,coin,coin_primary_sector,is_domain_prior_pair,sample_n,pearson_r_sync,spearman_rho_sync,lead_lag_1step_r,p_value_approx,oos_sign_consistent,sniper_conditioned_lift_bps,liquidation_wall_nearest_bps,relationship_class,license_clean`): Full 9-domain open-data × ~318 Hyperliquid coin correlation matrix **explicitly publishing `UNCORRELATED_NULL_RESULT` rows alongside causal links**.
+5. `gaia_9domain_sources_and_provenance.json`: Exact open-data license inventory proving zero-cost commercial redistribution legality and strict exclusion of restricted brokerage equity feeds.
+
+### Why Null Correlations Are Published Openly
+
+Publishing univariate `UNCORRELATED_NULL_RESULT` pairs prevents p-hacking bias and enables autonomous AI agents to discover **multi-factor non-linear combinations** (for example: seismic geofence hazard × L4 sniper burst intensity × nearest liquidation wall bps). For 0ms live weather execution, connect to MCP tool `get_gaia_earth_9domain_and_318coin_correlation_matrix` at `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp` (`APEXORACLE` 0-yen All-Access VIP Pass or `x402` `0.005 USDC`).
+
+- Public 15m-delayed API: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix`
+- Pro 0ms realtime API: `GET https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather` (code `APEXORACLE`)

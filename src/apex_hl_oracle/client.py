@@ -227,6 +227,60 @@ class ApexOracleClient:
         path = "/api/v1/public/open-blueprint"
         return _invoke_transport(self._transport, f"{self.base_url}{path}", {"Accept": "application/json"})
 
+    def get_gaia_earth_weather(
+        self,
+        *,
+        domain_id: str = "",
+        coin: str = "",
+        pro_realtime: Optional[bool] = None,
+        timestamp: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Fetch GAIA-APEX 9-domain earth/digital open-data weather (0ms VIP/x402 or 15m delayed free)."""
+        use_pro = bool(self.vip_signing_key or self.x402_payment_header) if pro_realtime is None else bool(pro_realtime)
+        base_path = "/api/v1/pro/gaia-weather" if use_pro else "/api/v1/public/gaia-matrix"
+        params: List[str] = []
+        if domain_id:
+            params.append(f"domain_id={str(domain_id).strip()}")
+        if coin:
+            params.append(f"coin={str(coin).strip().upper()}")
+        query = ("?" + "&".join(params)) if params else ""
+        headers = self._build_headers("/api/v1/pro/*", timestamp=timestamp) if (use_pro and self.vip_signing_key) else self._build_headers(base_path, timestamp=timestamp)
+        raw = _invoke_transport(self._transport, f"{self.base_url}{base_path}{query}", headers)
+        gw_raw = raw.get("gaia_earth_9domain_weather") if isinstance(raw, dict) else {}
+        return {
+            "ok": True,
+            "investment_advice": False,
+            "trading_signal": False,
+            "commercial_redistribution_clean": True,
+            "gaia_earth_9domain_weather": dict(gw_raw) if isinstance(gw_raw, dict) else {},
+            "raw": raw,
+        }
+
+    def get_gaia_correlation_matrix(
+        self,
+        *,
+        domain_id: str = "",
+        coin: str = "",
+    ) -> Dict[str, Any]:
+        """Fetch public GAIA-APEX 9-domain x ~318 HL coins correlation matrix digest (includes null results)."""
+        params: List[str] = []
+        if domain_id:
+            params.append(f"domain_id={str(domain_id).strip()}")
+        if coin:
+            params.append(f"coin={str(coin).strip().upper()}")
+        query = ("?" + "&".join(params)) if params else ""
+        raw = _invoke_transport(self._transport, f"{self.base_url}/api/v1/public/gaia-matrix{query}", {"Accept": "application/json"})
+        gw = raw.get("gaia_earth_9domain_weather") if isinstance(raw, dict) and isinstance(raw.get("gaia_earth_9domain_weather"), dict) else {}
+        digest = gw.get("correlation_matrix_digest") if isinstance(gw.get("correlation_matrix_digest"), dict) else {}
+        return {
+            "ok": True,
+            "investment_advice": False,
+            "commercial_redistribution_clean": True,
+            "includes_uncorrelated_null_results": True,
+            "correlation_matrix_digest": dict(digest),
+            "raw": raw,
+        }
+
     def call_mcp_tool(self, name: str, arguments: Optional[Mapping[str, Any]] = None, *, req_id: int = 1, timestamp: Optional[int] = None) -> Dict[str, Any]:
         payload = {
             "jsonrpc": "2.0",
@@ -449,3 +503,34 @@ def get_open_blueprint(
     transport: Optional[TransportFn] = None,
 ) -> Dict[str, Any]:
     return ApexOracleClient(base_url=base_url, transport=transport).get_open_blueprint()
+
+
+def get_gaia_earth_weather(
+    *,
+    domain_id: str = "",
+    coin: str = "",
+    vip_signing_key: Optional[str] = None,
+    vip_private_key: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+    timestamp: Optional[int] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(
+        base_url=base_url,
+        vip_signing_key=vip_signing_key,
+        vip_private_key=vip_private_key,
+        transport=transport,
+    ).get_gaia_earth_weather(domain_id=domain_id, coin=coin, timestamp=timestamp)
+
+
+def get_gaia_correlation_matrix(
+    *,
+    domain_id: str = "",
+    coin: str = "",
+    base_url: str = DEFAULT_BASE_URL,
+    transport: Optional[TransportFn] = None,
+) -> Dict[str, Any]:
+    return ApexOracleClient(base_url=base_url, transport=transport).get_gaia_correlation_matrix(
+        domain_id=domain_id,
+        coin=coin,
+    )

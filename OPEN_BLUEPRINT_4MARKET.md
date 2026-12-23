@@ -16,6 +16,8 @@ apex-hl-oracle demo-dry-run
 - **Open-Blueprint HTML**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/open-blueprint`
 - **Open-Blueprint JSON**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-blueprint`
 - **Open-Recipe JSON**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/open-recipe`
+- **GAIA 9-Domain Open Matrix (JSON)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/public/gaia-matrix` (includes `UNCORRELATED_NULL_RESULT` rows)
+- **GAIA 9-Domain Live Weather (0ms VIP / x402)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/api/v1/pro/gaia-weather`
 - **Remote MCP (`streamable-http`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/mcp`
 - **Agent Index (`llms.txt` / `llms-full.txt`)**: `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms.txt` | `https://apex-headless-oracle.apex-micro-oracle.workers.dev/llms-full.txt`
 
@@ -72,16 +74,16 @@ apex-hl-oracle demo-dry-run
   - Mandatory 05:45 JST rollover cutoff window protection
   - Consumes aggregated macro indices only (zero raw exchange price redistribution)
 
-### 5. L4 Bot Predator Post-Exhaustion Liquidity Fade (`l4_bot_predator_fade`)
-- **Market Pillar**: Market 1: Hyperliquid L4 Microstructure
-- **SDK Class**: `L4BotPredatorBlueprintBot`
-- **Structural Mechanism**: Supplies passive Alo liquidity after :00/:15/:59 CLOCK_SYNC_BOT and REKT_CHASER_BOT stampedes exhaust while engaging an instant quote invisibility cloak when SNIPER_TAKER_PRO 1m burst ratio >= 2.0x.
-- **Core Formula**: `invisibility_cloak = (sniper_burst_ratio_1m >= 2.0) or (live_adverse_hazard in {ELEVATED, EXTREME})`
+### 5. L4-Max: 318-Market Liquidation Waterfall 3-Rung Alo Ladder & Post-Exhaustion Fade (`l4_bot_predator_fade`)
+- **Market Pillar**: Market 1: Hyperliquid L4 Microstructure (318 Markets)
+- **SDK Class**: `L4BotPredatorBlueprintBot` (alias: `L4MaxLiquidationLadderBlueprintBot`)
+- **Structural Mechanism**: Maps aggregated public liquidationPx forced-liquidation cluster density walls across all 318 Hyperliquid markets (178 Core + 140 HIP-3 xyz) and deploys a bottom-heavy 3-rung passive Alo ladder (25% / 35% / 40% across shallow onset, peak density wall, and terminal cascade exhaustion zone) ONLY when Live-Brain confirms SNIPER_TAKER_PRO flow is absent (invisibility_cloak == False), capturing 10s-180s post-liquidation mean-reversion bounces while immediately withdrawing all resting rungs in <1ms if Sniper pro flow arrives. The static 3-rung ladder recipe alone fails without the live APEXORACLE Weather Station: without real-time L4 SNIPER_TAKER_PRO wallet flow separation, a blind liquidation-wall ladder gets run over by informed fundamental crashes.
+- **Core Formula**: `invisibility_cloak = (sniper_burst_ratio_1m >= 2.0) or (live_adverse_hazard in {ELEVATED, EXTREME}); ladder_weights = (0.25, 0.35, 0.40) @ (shallow_wall_bps, core_wall_bps, terminal_exhaustion_bps)`
 - **Live-Brain Oracle Hook**: `get_hl_pre_trade_weather + diagnose_adverse_fill_and_latency_window`
 - **Key Guardrails**:
-  - Instant passive quote withdrawal during active SNIPER_TAKER_PRO bursts
-  - Wait for post-stampede cooldown before re-quoting at :00/:15/:59 boundaries
-  - Diagnose adverse fills via free Tool #8 diagnose_adverse_fill_and_latency_window
+  - Bottom-heavy 3-rung passive Alo ladder (25% / 35% / 40%) anchored to aggregated liquidationPx density walls across 318 markets
+  - Instant <1ms withdrawal of all resting ladder rungs when SNIPER_TAKER_PRO 1m burst ratio >= 2.0x or live hazard is ELEVATED/EXTREME
+  - Coalesce sub-$11.50 ladder rungs to satisfy venue minimum notional without aggressive chasing; diagnose adverse fills via Tool #8 diagnose_adverse_fill_and_latency_window
 
 ### 6. EDINET Activist/Buyback & TSE T+2 Zero-Postal Gate (`jp_edinet_governance_t2_zero_mail`)
 - **Market Pillar**: Market 4: Japan Equity Governance (EDINET)

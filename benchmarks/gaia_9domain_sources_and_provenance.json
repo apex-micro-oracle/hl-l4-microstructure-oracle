@@ -1,0 +1,132 @@
+{
+  "schema_version": "gaia_9domain_sources_and_provenance_v1",
+  "investment_advice": false,
+  "commercial_redistribution_clean": true,
+  "includes_uncorrelated_null_results": true,
+  "zero_cost_open_sources_only": true,
+  "domains_count": 9,
+  "exported_rows_count": 2853,
+  "counts_by_class": {
+    "CONFIRMED_CAUSAL_LINK": 0,
+    "CANDIDATE_COMPOSITE_HINT": 236,
+    "UNCORRELATED_NULL_RESULT": 2617
+  },
+  "source_mode": "live_lab_csv",
+  "excluded_restricted_sources": [
+    "bloomberg",
+    "cme_realtime_licensed",
+    "j_quants",
+    "jquants",
+    "krx_proprietary",
+    "refinitiv",
+    "tse_flex_raw",
+    "twse_raw",
+    "yahoo_finance",
+    "yfinance"
+  ],
+  "domains": {
+    "d1_noaa_gfs_energy": {
+      "name": "NOAA GFS Weather & HDD/CDD Energy Demand",
+      "source_type": "US Federal Government Open Data",
+      "license": "US Public Domain (17 U.S.C. § 105)",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "xyz:NG",
+        "xyz:CL",
+        "BTC"
+      ]
+    },
+    "d2_ai_model_viral": {
+      "name": "Open AI Model Velocity & Adoption Telemetry",
+      "source_type": "Public Open-Source Model Hub API",
+      "license": "CC-BY-4.0 / Public Metadata API",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "xyz:NVDA",
+        "RENDER",
+        "TAO"
+      ]
+    },
+    "d3_global_outage_cloud": {
+      "name": "Global Cloud & Infrastructure Status Telemetry",
+      "source_type": "Public Statuspage JSON Feeds",
+      "license": "Public Status Feeds (Aggregated)",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "xyz:CLOUD",
+        "ETH",
+        "SOL"
+      ]
+    },
+    "d4_usgs_seismic_geofence": {
+      "name": "USGS Earthquake GeoJSON & Fab/Copper Geofence",
+      "source_type": "US Geological Survey Open Data",
+      "license": "US Public Domain (CC0 Equivalent)",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "xyz:TSM",
+        "xyz:COPPER",
+        "xyz:NVDA"
+      ]
+    },
+    "d5_steam_gaming_ccu": {
+      "name": "Public PC Gaming Concurrent Users Telemetry",
+      "source_type": "Public Aggregate Telemetry API",
+      "license": "Aggregated Non-Personal Statistics",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "IMX",
+        "RON",
+        "GALA"
+      ]
+    },
+    "d6_openfda_pharma": {
+      "name": "openFDA Pharmaceutical Approvals & Recalls",
+      "source_type": "US FDA Open Data",
+      "license": "US Public Domain (CC0)",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "xyz:LLY",
+        "xyz:NVO",
+        "xyz:XBI"
+      ]
+    },
+    "d7_federal_register_macro": {
+      "name": "US Federal Register Regulatory Macro Filings",
+      "source_type": "US National Archives Open API",
+      "license": "US Public Domain (CC0)",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "BTC",
+        "xyz:XYZ100",
+        "xyz:GOLD"
+      ]
+    },
+    "d8_polygon_prediction_fx": {
+      "name": "Polygon Public Chain Prediction & Weekend FX",
+      "source_type": "Public Blockchain Read-Only Telemetry",
+      "license": "Public On-Chain Read-Only Data",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "BTC",
+        "ETH",
+        "xyz:USDJPY"
+      ]
+    },
+    "d9_edinet_sec_edgar_filings": {
+      "name": "Japan FSA EDINET & US SEC EDGAR Public Filings",
+      "source_type": "Statutory Public Disclosure Open Data",
+      "license": "PDL 1.0 (Japan FSA) & US Public Domain (SEC)",
+      "commercial_redistribution_clean": true,
+      "flagship_coins": [
+        "xyz:EWJ",
+        "xyz:NVDA",
+        "xyz:TSM"
+      ]
+    }
+  },
+  "live_mcp_tool": "get_gaia_earth_9domain_and_318coin_correlation_matrix",
+  "public_api_path": "/api/v1/public/gaia-matrix",
+  "pro_api_path": "/api/v1/pro/gaia-weather",
+  "vip_referral_code": "APEXORACLE"
+}

@@ -13,7 +13,7 @@ Strictly descriptive market-structure software provided AS-IS under MIT License
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from apex_hl_oracle._crypto import hyperevm_precompile_address
 from apex_hl_oracle.client import ApexOracleClient, LiveBrainGateVerdict
@@ -338,11 +338,113 @@ class TokyoPureJpyCrossBlueprintBot(_BaseBlueprintBot):
         )
 
 
+def compute_l4_max_three_rung_ladder(
+    ref_price: float,
+    *,
+    side: str = "LONG",
+    total_lot_usd: float = 220.0,
+    shallow_wall_bps: float = 16.0,
+    core_wall_bps: float = 32.0,
+    terminal_wall_bps: float = 54.0,
+    weights: Tuple[float, float, float] = (0.25, 0.35, 0.40),
+    min_rung_notional_usd: float = 11.5,
+) -> Dict[str, Any]:
+    """Compute a bottom-heavy 3-rung passive `Alo` ladder with sub-$11.5 coalescing.
+
+    Pure Python stdlib helper for the L4-Max 318-market liquidation waterfall strategy.
+    """
+    px = float(ref_price)
+    if px <= 0.0:
+        raise ValueError("ref_price must be positive")
+    lot_usd = float(total_lot_usd)
+    if lot_usd <= 0.0:
+        raise ValueError("total_lot_usd must be positive")
+    side_raw = str(side or "LONG").strip().upper()
+    if side_raw in ("BUY", "LONG", "BID"):
+        side_norm = "LONG"
+    elif side_raw in ("SELL", "SHORT", "ASK"):
+        side_norm = "SHORT"
+    else:
+        raise ValueError("side must be LONG or SHORT")
+
+    if len(weights) != 3:
+        raise ValueError("weights must contain 3 positive values")
+    w_vals = [float(w) for w in weights]
+    if any(w <= 0.0 for w in w_vals):
+        raise ValueError("weights must contain 3 positive values")
+    w_sum = sum(w_vals)
+    w_norm = [w / w_sum for w in w_vals]
+
+    min_notional = max(0.0, float(min_rung_notional_usd))
+    s_bps = max(0.1, float(shallow_wall_bps))
+    c_bps = max(s_bps, float(core_wall_bps))
+    t_bps = max(c_bps, float(terminal_wall_bps))
+    bps_list = [s_bps, c_bps, t_bps]
+    zones = ["shallow_onset", "core_wall", "terminal_exhaustion"]
+
+    rungs: List[Dict[str, Any]] = []
+    for idx in range(3):
+        bps = bps_list[idx]
+        if side_norm == "LONG":
+            limit_px = px * (1.0 - bps / 10_000.0)
+        else:
+            limit_px = px * (1.0 + bps / 10_000.0)
+        rungs.append(
+            {
+                "rung_id": idx + 1,
+                "zone": zones[idx],
+                "wall_bps": round(bps, 2),
+                "limit_price": round(limit_px, 6),
+                "notional_usd": lot_usd * w_norm[idx],
+            }
+        )
+
+    while len(rungs) > 1 and any(r["notional_usd"] < min_notional for r in rungs):
+        if rungs[0]["notional_usd"] < min_notional:
+            rungs[1]["notional_usd"] += rungs[0]["notional_usd"]
+            rungs.pop(0)
+        else:
+            merge_idx = next(i for i, r in enumerate(rungs) if r["notional_usd"] < min_notional)
+            target_idx = merge_idx + 1 if merge_idx + 1 < len(rungs) else merge_idx - 1
+            rungs[target_idx]["notional_usd"] += rungs[merge_idx]["notional_usd"]
+            rungs.pop(merge_idx)
+
+    final_rungs: List[Dict[str, Any]] = []
+    for idx, r in enumerate(rungs, start=1):
+        ntl = float(r["notional_usd"])
+        lpx = float(r["limit_price"])
+        final_rungs.append(
+            {
+                "rung_id": idx,
+                "zone": r["zone"],
+                "wall_bps": r["wall_bps"],
+                "limit_price": lpx,
+                "notional_usd": round(ntl, 2),
+                "weight": round(ntl / lot_usd, 4),
+                "size": round(ntl / lpx, 8) if lpx > 0.0 else 0.0,
+                "order_mode": "ALO_POST_ONLY",
+            }
+        )
+
+    return {
+        "side": side_norm,
+        "ref_price": round(px, 6),
+        "total_lot_usd": round(lot_usd, 2),
+        "min_rung_notional_usd": round(min_notional, 2),
+        "order_mode": "ALO_POST_ONLY",
+        "coalesced": len(final_rungs) < 3,
+        "active_rungs_count": len(final_rungs),
+        "meets_min_notional": all(r["notional_usd"] >= min_notional for r in final_rungs),
+        "rungs": final_rungs,
+    }
+
+
 class L4BotPredatorBlueprintBot(_BaseBlueprintBot):
-    """Market 1: Post-exhaustion passive Alo fade with instant Sniper invisibility cloak."""
+    """Market 1: L4-Max 318-market liquidation waterfall 3-rung Alo ladder & post-exhaustion fade."""
 
     strategy_id = "l4_bot_predator_fade"
     market = "hl_l4"
+    universe_markets_count = 318
 
     def evaluate_cycle(
         self,
@@ -350,16 +452,33 @@ class L4BotPredatorBlueprintBot(_BaseBlueprintBot):
         symbol: str = "BTC",
         sniper_burst_ratio_1m: float = 0.8,
         clock_exhaustion_confirmed: bool = True,
+        ref_price: float = 100.0,
+        side: str = "LONG",
+        total_lot_usd: float = 220.0,
+        shallow_wall_bps: float = 16.0,
+        core_wall_bps: float = 32.0,
+        terminal_wall_bps: float = 54.0,
         safety_state: Optional[CycleStateSnapshot] = None,
     ) -> BlueprintOrderIntent:
         gate = self.live_brain.evaluate_live_brain_gate(self.strategy_id, coin=symbol, market=self.market)
         state = safety_state or CycleStateSnapshot(order_mode="ALO_POST_ONLY")
         safety = self.safety_policy.evaluate(state)
         cloak_active = float(sniper_burst_ratio_1m) >= 2.0
+        ladder = compute_l4_max_three_rung_ladder(
+            ref_price,
+            side=side,
+            total_lot_usd=total_lot_usd,
+            shallow_wall_bps=shallow_wall_bps,
+            core_wall_bps=core_wall_bps,
+            terminal_wall_bps=terminal_wall_bps,
+        )
         metrics = {
+            "universe_markets_count": self.universe_markets_count,
             "sniper_burst_ratio_1m": float(sniper_burst_ratio_1m),
             "invisibility_cloak_active": cloak_active,
             "clock_exhaustion_confirmed": bool(clock_exhaustion_confirmed),
+            "ladder_rungs": ladder["rungs"],
+            "ladder_plan": ladder,
         }
         if not gate.allow_entry or not safety.allow or cloak_active or not clock_exhaustion_confirmed:
             extra = []
@@ -384,6 +503,79 @@ class L4BotPredatorBlueprintBot(_BaseBlueprintBot):
             gate=gate,
             safety_dict=safety.to_dict(),
         )
+
+    def evaluate_liquidation_ladder(
+        self,
+        *,
+        symbol: str = "BTC",
+        ref_price: float = 100.0,
+        side: str = "LONG",
+        total_lot_usd: float = 220.0,
+        shallow_wall_bps: float = 16.0,
+        core_wall_bps: float = 32.0,
+        terminal_wall_bps: float = 54.0,
+        weights: Tuple[float, float, float] = (0.25, 0.35, 0.40),
+        min_rung_notional_usd: float = 11.5,
+        liq_cluster_usd: float = 250_000.0,
+        min_liq_cluster_usd: float = 50_000.0,
+        sniper_burst_ratio_1m: float = 0.8,
+        safety_state: Optional[CycleStateSnapshot] = None,
+    ) -> BlueprintOrderIntent:
+        """Evaluate the L4-Max 3-rung passive Alo liquidation-waterfall ladder with fail-closed gating."""
+        gate = self.live_brain.evaluate_live_brain_gate(self.strategy_id, coin=symbol, market=self.market)
+        state = safety_state or CycleStateSnapshot(order_mode="ALO_POST_ONLY")
+        safety = self.safety_policy.evaluate(state)
+        cloak_active = float(sniper_burst_ratio_1m) >= 2.0
+        cluster_ok = float(liq_cluster_usd) >= float(min_liq_cluster_usd)
+        ladder = compute_l4_max_three_rung_ladder(
+            ref_price,
+            side=side,
+            total_lot_usd=total_lot_usd,
+            shallow_wall_bps=shallow_wall_bps,
+            core_wall_bps=core_wall_bps,
+            terminal_wall_bps=terminal_wall_bps,
+            weights=weights,
+            min_rung_notional_usd=min_rung_notional_usd,
+        )
+        metrics: Dict[str, Any] = {
+            "universe_markets_count": self.universe_markets_count,
+            "sniper_burst_ratio_1m": float(sniper_burst_ratio_1m),
+            "invisibility_cloak_active": cloak_active,
+            "liq_cluster_usd": round(float(liq_cluster_usd), 2),
+            "min_liq_cluster_usd": round(float(min_liq_cluster_usd), 2),
+            "ladder_coalesced": ladder["coalesced"],
+            "ladder_active_rungs_count": ladder["active_rungs_count"],
+            "ladder_rungs": ladder["rungs"],
+            "ladder_plan": ladder,
+        }
+        if not gate.allow_entry or not safety.allow or cloak_active or not cluster_ok:
+            extra = []
+            if cloak_active:
+                extra.append("VETO_INVISIBILITY_CLOAK_SNIPER_BURST")
+            if not cluster_ok:
+                extra.append("VETO_LIQ_CLUSTER_BELOW_THRESHOLD")
+            return self._blocked_intent(
+                symbol=symbol,
+                order_mode="ALO_POST_ONLY",
+                metrics=metrics,
+                gate=gate,
+                safety_dict=safety.to_dict(),
+                extra_reasons=tuple(extra),
+                action="HOLD_VETO",
+            )
+        return self._finalize(
+            symbol=symbol,
+            action="DRY_RUN_L4_MAX_3RUNG_LIQ_LADDER_ALO" if self.dry_run else "L4_MAX_3RUNG_LIQ_LADDER_ALO",
+            order_mode="ALO_POST_ONLY",
+            metrics=metrics,
+            reasons=("L4_MAX_3RUNG_LIQ_LADDER_READY",),
+            gate=gate,
+            safety_dict=safety.to_dict(),
+        )
+
+
+class L4MaxLiquidationLadderBlueprintBot(L4BotPredatorBlueprintBot):
+    """Explicit alias subclass for the L4-Max 318-market 3-rung liquidation waterfall ladder bot."""
 
 
 class EdinetZeroPostalBlueprintBot(_BaseBlueprintBot):

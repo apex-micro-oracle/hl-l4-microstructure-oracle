@@ -22,6 +22,7 @@ The oracle serves **strictly neutral, read-only, aggregated on-chain market micr
 - **HL Bot Crowding Index (0–100)** and crowding regime classification
 - **Minute-Level Live 1m/5m Toxic Sniper Burst Radar (`live_toxic_burst_radar`)** updated every minute (`CALM` / `MODERATE` / `ELEVATED` / `EXTREME` descriptive hazard levels)
 - **35-coin Toxic Flow Weather**, herd bursts, live 1m/5m sniper burst totals, average 30s taker markouts, and flash-wick reversion rates
+- **L4-Max 318-Market Liquidation Waterfall Radar (`liquidation_waterfall_radar`)**: aggregated `liquidationPx` density walls (shallow / core / terminal bps) across 318 Hyperliquid markets (178 Core + 140 HIP-3 xyz) paired with the open MIT 3-rung passive `Alo` ladder blueprint (`25% / 35% / 40%`, zero raw wallet addresses)
 - **Out-of-Sample Proof-of-Edge Benchmarks (`proof_of_edge_benchmarks`)**: walk-forward 30s-embargoed statistics showing `93.8%` calm passive quote uptime preserved vs `6.2%` sniper hazard window with `1.62x` elevated severe adverse-selection incidence
 - **Aggregated L4 Strategy Fingerprints** and embargoed out-of-sample walk-forward markout benchmarks (zero raw wallet addresses)
 - **Tokyo Cross-Market & Latency Weather (`tokyo_cross_market_weather`)**: proprietary aggregated macro indices only (zero raw domestic prices/orderbooks) — JPY Retail Isolation Index (0–100), round-JPY DNA share (`6.78%` multi-venue / `10.98%` spot baseline), JST batch/rollover clock anomaly, Subtraction X-Ray OOS proof-of-edge (`73.25%` isolated win rate / `76.04%` wick / `+2.01 bps` vs `-0.93 bps` sniper-backed fade, `+1.40 bps` edge), and Tokyo domestic TCP (`1.74–1.95ms` / `3.5ms` pure-JPY cross) vs HL L1 ACK RTT (`730ms` p50 / `940ms` p90)
@@ -127,6 +128,14 @@ Wallet-free free-trial loss-trade and adverse-fill window autopsy. Given a trade
   - `timestamp` (`string`) (default: `""`): Trade/loss timestamp in ISO-8601 UTC/JST (e.g. 2026-12-22T08:00:02Z or 2026-12-22T17:00:02+09:00) or Unix epoch seconds/ms string. Leave empty to diagnose the latest observation window.
   - `execution_mode` (`string`) (default: `"tokyo_to_hl_arb"`): Optional execution pattern hint (e.g. hl_alo_first, tokyo_to_hl_arb, hl_perp_maker, hl_taker).
   - `observed_loss_bps` (`number`) (default: `0.0`): Optional observed adverse slippage or leg-miss loss in bps.
+
+### `get_gaia_earth_9domain_and_318coin_correlation_matrix`
+Return Project GAIA-APEX 9 legal real-world & digital open-data domains synchronized with ~318 Hyperliquid coins (NOAA energy, AI viral, Cloud outages, USGS seismic geofence, Steam gaming CCU, openFDA pharma, Federal Register macro, Polygon prediction/FX, EDINET + SEC EDGAR filings), including confirmed links AND UNCORRELATED_NULL_RESULT counts/samples plus HuggingFace/GitHub open dataset links. Free unauthenticated callers receive 15m-delayed data; APEXORACLE 0-yen VIP Pass or x402 callers receive 0ms realtime. Zero restricted brokerage feeds; investment_advice: false.
+
+- **Annotations**: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`
+- **Arguments**:
+  - `domain_id` (`string`) (default: `""`): Optional domain filter (e.g. d1_noaa_gfs_energy, d4_usgs_seismic_geofence, d9_edinet_sec_edgar_filings).
+  - `coin` (`string`) (default: `""`): Optional Hyperliquid symbol filter (e.g. BTC, xyz:TSM, xyz:NVDA, xyz:COPPER).
 
 ## Free Public JSON & Discovery Endpoints
 
